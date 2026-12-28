@@ -1,0 +1,5 @@
+dist/veganfit.mcpb
+__pycache__/
+*.tmp
+*token*.txt
+.env

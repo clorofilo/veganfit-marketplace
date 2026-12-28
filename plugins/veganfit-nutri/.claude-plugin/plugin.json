@@ -1,0 +1,9 @@
+{
+  "name": "veganfit-nutri",
+  "description": "MCP de VeganFit y skill para cargar planes de comidas como nutricionista",
+  "author": { "name": "VeganFit" },
+  "homepage": "https://github.com/clorofilo/veganfit-marketplace",
+  "repository": "https://github.com/clorofilo/veganfit-marketplace",
+  "license": "SEE LICENSE IN LICENSE",
+  "keywords": ["veganfit", "nutricion", "mcp"]
+}

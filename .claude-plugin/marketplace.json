@@ -1,0 +1,12 @@
+{
+  "name": "veganfit",
+  "description": "Plugins de VeganFit para nutricionistas",
+  "owner": { "name": "VeganFit" },
+  "plugins": [
+    {
+      "name": "veganfit-nutri",
+      "source": "./plugins/veganfit-nutri",
+      "description": "Conecta tu agente con VeganFit y carga planes de comidas de tus clientes"
+    }
+  ]
+}
