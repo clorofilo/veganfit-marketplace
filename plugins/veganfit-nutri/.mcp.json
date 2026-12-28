@@ -2,8 +2,7 @@
   "mcpServers": {
     "veganfit": {
       "type": "http",
-      "url": "https://veganfit.es/mcp/",
-      "headers": { "Authorization": "Bearer ${user_config.token}" }
+      "url": "https://veganfit.es/mcp"
     }
   }
 }
