@@ -1,0 +1,33 @@
+{
+  "manifest_version": "0.3",
+  "name": "veganfit",
+  "display_name": "VeganFit",
+  "version": "0.1.0",
+  "description": "Conecta Claude con VeganFit para gestionar los planes de comidas de tus clientes",
+  "author": { "name": "VeganFit", "url": "https://veganfit.es" },
+  "homepage": "https://github.com/clorofilo/veganfit-marketplace",
+  "documentation": "https://github.com/clorofilo/veganfit-marketplace#readme",
+  "license": "SEE LICENSE IN LICENSE",
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/server/index.js"],
+      "env": { "VEGANFIT_TOKEN": "${user_config.token}" }
+    }
+  },
+  "user_config": {
+    "token": {
+      "type": "string",
+      "title": "Token de VeganFit",
+      "description": "El token personal que te ha enviado VeganFit (empieza por vfmcp_)",
+      "sensitive": true,
+      "required": true
+    }
+  },
+  "compatibility": {
+    "platforms": ["darwin", "win32"],
+    "runtimes": { "node": ">=18.0.0" }
+  }
+}
