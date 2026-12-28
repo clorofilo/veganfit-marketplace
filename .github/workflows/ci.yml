@@ -22,6 +22,12 @@ jobs:
         run: |
           npx --yes @anthropic-ai/claude-code plugin validate .
           npx --yes @anthropic-ai/claude-code plugin validate plugins/veganfit-nutri
+      - name: El plugin y el fragmento usan OAuth, sin cabeceras ni token
+        run: |
+          jq -e '.mcpServers.veganfit == {"type":"http","url":"https://veganfit.es/mcp"}' plugins/veganfit-nutri/.mcp.json
+          jq -e 'has("userConfig") | not' plugins/veganfit-nutri/.claude-plugin/plugin.json
+          jq -e '.mcp.veganfit == {"type":"remote","url":"https://veganfit.es/mcp"}' opencode/opencode.json
+          if git grep -nE 'vfmcp_[A-Za-z0-9_-]{43}|vfoat_[A-Za-z0-9_-]{20,}'; then echo "Hay un token en el repo"; exit 1; fi
       - name: El zip coincide con el skill del plugin
         run: python3 scripts/pack.py check
       - name: Extensión de Claude Desktop
@@ -30,5 +36,9 @@ jobs:
         run: node --test tests/proxy.test.mjs
       - name: Instaladores
         run: |
-          shellcheck install-opencode.sh scripts/*.sh
+          shellcheck install-opencode.sh scripts/*.sh tests/*.sh
           pwsh -NoProfile -Command '$e = $null; [System.Management.Automation.Language.Parser]::ParseFile("$PWD/install-opencode.ps1", [ref]$null, [ref]$e) | Out-Null; if ($e) { $e; exit 1 }'
+      - name: Instaladores de opencode en limpio
+        run: |
+          tests/install.test.sh bash
+          tests/install.test.sh pwsh
