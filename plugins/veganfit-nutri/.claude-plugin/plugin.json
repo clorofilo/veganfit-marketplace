@@ -5,5 +5,14 @@
   "homepage": "https://github.com/clorofilo/veganfit-marketplace",
   "repository": "https://github.com/clorofilo/veganfit-marketplace",
   "license": "SEE LICENSE IN LICENSE",
-  "keywords": ["veganfit", "nutricion", "mcp"]
+  "keywords": ["veganfit", "nutricion", "mcp"],
+  "userConfig": {
+    "token": {
+      "type": "string",
+      "title": "Token de VeganFit",
+      "description": "El token personal que te ha enviado VeganFit (empieza por vfmcp_)",
+      "sensitive": true,
+      "required": true
+    }
+  }
 }

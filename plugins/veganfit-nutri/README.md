@@ -4,7 +4,8 @@ Plugin de VeganFit para nutricionistas: conecta Claude Code con el servidor MCP 
 y añade el skill `veganfit-nutri`, que guía al agente para cargar el plan de comidas de un cliente desde un PDF, un Excel o
 una captura, con vista previa y confirmación antes de guardar.
 
-Necesita un token personal de VeganFit en la variable `VEGANFIT_TOKEN`. Instrucciones y privacidad (Privacy):
+Al instalarlo pide tu token personal de VeganFit; para cambiarlo, `/plugin configure veganfit-nutri@veganfit`.
+Instrucciones y privacidad (Privacy):
 <https://github.com/clorofilo/veganfit-marketplace#privacidad-y-rgpd>
 
 ## Instalación

@@ -3,7 +3,7 @@
     "veganfit": {
       "type": "http",
       "url": "https://veganfit.es/mcp/",
-      "headers": { "Authorization": "Bearer ${VEGANFIT_TOKEN}" }
+      "headers": { "Authorization": "Bearer ${user_config.token}" }
     }
   }
 }
