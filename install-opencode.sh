@@ -1,38 +1,55 @@
 #!/usr/bin/env bash
 # Instala el MCP de VeganFit y el skill veganfit-nutri en opencode (macOS y Linux).
 #   curl -fsSL https://raw.githubusercontent.com/clorofilo/veganfit-marketplace/main/install-opencode.sh | bash
+# Por defecto se entra con la cuenta de VeganFit (OAuth). Con VEGANFIT_MODE=token usa un token personal.
 set -euo pipefail
 
 # Todo dentro de main: si la descarga se corta a medias, no se ejecuta nada
 main() {
   local base=${VEGANFIT_RAW_BASE:-https://raw.githubusercontent.com/clorofilo/veganfit-marketplace/main}
-  local url=https://veganfit.es/mcp/
+  local url=https://veganfit.es/mcp
   local dir=${XDG_CONFIG_HOME:-$HOME/.config}/opencode
-  local token=${VEGANFIT_TOKEN:-}
+  local mode=${VEGANFIT_MODE:-oauth} token='' entry
 
   command -v curl >/dev/null || { echo "Hace falta curl." >&2; return 1; }
-  if [ -z "$token" ]; then
-    # Se lee del teclado, no de la tubería: no se ve ni queda en el historial
-    { printf 'Pega tu token de VeganFit (no se verá) y pulsa Intro: ' >/dev/tty; IFS= read -rs token </dev/tty; echo >/dev/tty; } ||
-      { echo "No puedo pedir el token: ejecuta esto en una terminal." >&2; return 1; }
-  fi
-  token=$(printf '%s' "$token" | tr -d '[:space:]')
-  [[ $token =~ ^vfmcp_[A-Za-z0-9_-]{43}$ ]] || { echo "Eso no parece un token de VeganFit (empieza por vfmcp_)." >&2; return 1; }
+  case $mode in
+    oauth) entry="{\"type\":\"remote\",\"url\":\"$url\"}" ;;
+    token)
+      token=${VEGANFIT_TOKEN:-}
+      if [ -z "$token" ]; then
+        # Se lee del teclado, no de la tubería: no se ve ni queda en el historial
+        { printf 'Pega tu token de VeganFit (no se verá) y pulsa Intro: ' >/dev/tty; IFS= read -rs token </dev/tty; echo >/dev/tty; } ||
+          { echo "No puedo pedir el token: ejecuta esto en una terminal." >&2; return 1; }
+      fi
+      token=$(printf '%s' "$token" | tr -d '[:space:]')
+      [[ $token =~ ^vfmcp_[A-Za-z0-9_-]{43}$ ]] || { echo "Eso no parece un token de VeganFit (empieza por vfmcp_)." >&2; return 1; }
+      entry="{\"type\":\"remote\",\"url\":\"$url\",\"oauth\":false,\"headers\":{\"Authorization\":\"Bearer {file:./veganfit-token}\"}}"
+      ;;
+    *) echo "VEGANFIT_MODE solo puede ser oauth o token." >&2; return 1 ;;
+  esac
 
   umask 077
   mkdir -p "$dir/skills/veganfit-nutri"
-  printf '%s' "$token" >"$dir/veganfit-token"
-  chmod 600 "$dir/veganfit-token"
+  if [ "$mode" = token ]; then
+    printf '%s' "$token" >"$dir/veganfit-token"
+    chmod 600 "$dir/veganfit-token"
+  fi
   curl -fsSL "$base/plugins/veganfit-nutri/skills/veganfit-nutri/SKILL.md" -o "$dir/skills/veganfit-nutri/SKILL.md.tmp"
   mv "$dir/skills/veganfit-nutri/SKILL.md.tmp" "$dir/skills/veganfit-nutri/SKILL.md"
   echo "Skill instalado en $dir/skills/veganfit-nutri"
 
-  write_config "$dir" "$url" || {
+  write_config "$dir" "$entry" || {
     echo "No he podido editar tu configuración sin riesgo. Añade esto a mano dentro de \"mcp\" en $dir/opencode.json:" >&2
-    printf '"veganfit": {"type":"remote","url":"%s","oauth":false,"headers":{"Authorization":"Bearer {file:./veganfit-token}"}}\n' "$url" >&2
+    printf '"veganfit": %s\n' "$entry" >&2
     return 1
   }
   echo "Conexión añadida a $dir/opencode.json"
+
+  if [ "$mode" = oauth ]; then
+    [ ! -f "$dir/veganfit-token" ] || echo "Ya no se usa el token guardado en $dir/veganfit-token: puedes borrarlo."
+    echo "Falta un paso. Entra con tu cuenta de VeganFit ejecutando:  opencode mcp auth veganfit"
+    return 0
+  fi
 
   # El token va por la entrada estándar de curl para que no aparezca en la lista de procesos
   local status
@@ -49,8 +66,7 @@ main() {
 
 # Añade mcp.veganfit sin tocar el resto. Usa lo que haya: jq, python3 o node.
 write_config() {
-  local file=$1/opencode.json url=$2 tmp
-  local entry="{\"type\":\"remote\",\"url\":\"$url\",\"oauth\":false,\"headers\":{\"Authorization\":\"Bearer {file:./veganfit-token}\"}}"
+  local file=$1/opencode.json entry=$2 tmp
   if [ ! -s "$file" ]; then
     # shellcheck disable=SC2016  # "$schema" va literal
     printf '{\n  "$schema": "https://opencode.ai/config.json",\n  "mcp": { "veganfit": %s }\n}\n' "$entry" >"$file"

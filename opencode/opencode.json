@@ -3,9 +3,7 @@
   "mcp": {
     "veganfit": {
       "type": "remote",
-      "url": "https://veganfit.es/mcp/",
-      "oauth": false,
-      "headers": { "Authorization": "Bearer {env:VEGANFIT_TOKEN}" }
+      "url": "https://veganfit.es/mcp"
     }
   }
 }

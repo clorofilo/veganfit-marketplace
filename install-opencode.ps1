@@ -1,33 +1,43 @@
 # Instala el MCP de VeganFit y el skill veganfit-nutri en opencode (Windows).
 #   irm https://raw.githubusercontent.com/clorofilo/veganfit-marketplace/main/install-opencode.ps1 | iex
+# Por defecto se entra con la cuenta de VeganFit (OAuth). Con $env:VEGANFIT_MODE='token' usa un token personal.
 # Sin "exit": con iex cerraría la ventana de PowerShell.
 & {
     $ErrorActionPreference = 'Stop'
     [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
     $base = if ($env:VEGANFIT_RAW_BASE) { $env:VEGANFIT_RAW_BASE } else { 'https://raw.githubusercontent.com/clorofilo/veganfit-marketplace/main' }
-    $url = 'https://veganfit.es/mcp/'
+    $url = 'https://veganfit.es/mcp'
     $root = if ($env:XDG_CONFIG_HOME) { $env:XDG_CONFIG_HOME } else { Join-Path $HOME '.config' }
     $dir = Join-Path $root 'opencode'
     $utf8 = New-Object Text.UTF8Encoding($false)
 
-    $token = $env:VEGANFIT_TOKEN
-    if (-not $token) {
-        # Read-Host no deja lo escrito en el historial
-        $secure = Read-Host 'Pega tu token de VeganFit (no se verá) y pulsa Intro' -AsSecureString
-        $token = (New-Object Net.NetworkCredential('', $secure)).Password
+    $mode = if ($env:VEGANFIT_MODE) { $env:VEGANFIT_MODE } else { 'oauth' }
+    if ($mode -cnotin 'oauth', 'token') { throw 'VEGANFIT_MODE solo puede ser oauth o token.' }
+    if ($mode -ceq 'token') {
+        $token = $env:VEGANFIT_TOKEN
+        if (-not $token) {
+            # Read-Host no deja lo escrito en el historial
+            $secure = Read-Host 'Pega tu token de VeganFit (no se verá) y pulsa Intro' -AsSecureString
+            $token = (New-Object Net.NetworkCredential('', $secure)).Password
+        }
+        $token = $token -replace '\s', ''
+        if ($token -cnotmatch '^vfmcp_[A-Za-z0-9_-]{43}$') { throw 'Eso no parece un token de VeganFit (empieza por vfmcp_).' }
     }
-    $token = $token -replace '\s', ''
-    if ($token -cnotmatch '^vfmcp_[A-Za-z0-9_-]{43}$') { throw 'Eso no parece un token de VeganFit (empieza por vfmcp_).' }
 
     $skillDir = Join-Path $dir 'skills/veganfit-nutri'
     New-Item -ItemType Directory -Force -Path $skillDir | Out-Null
-    [IO.File]::WriteAllText((Join-Path $dir 'veganfit-token'), $token, $utf8)
+    $tokenFile = Join-Path $dir 'veganfit-token'
+    if ($mode -ceq 'token') { [IO.File]::WriteAllText($tokenFile, $token, $utf8) }
     # -OutFile guarda los bytes tal cual: los acentos no se estropean
     Invoke-WebRequest -UseBasicParsing -Uri "$base/plugins/veganfit-nutri/skills/veganfit-nutri/SKILL.md" -OutFile (Join-Path $skillDir 'SKILL.md')
     Write-Host "Skill instalado en $skillDir"
 
     $file = Join-Path $dir 'opencode.json'
-    $entry = [pscustomobject]@{ type = 'remote'; url = $url; oauth = $false; headers = [pscustomobject]@{ Authorization = 'Bearer {file:./veganfit-token}' } }
+    $entry = [pscustomobject]@{ type = 'remote'; url = $url }
+    if ($mode -ceq 'token') {
+        $entry | Add-Member -NotePropertyName oauth -NotePropertyValue $false
+        $entry | Add-Member -NotePropertyName headers -NotePropertyValue ([pscustomobject]@{ Authorization = 'Bearer {file:./veganfit-token}' })
+    }
     $text = if (Test-Path $file) { [IO.File]::ReadAllText($file) } else { '' }
     if ($text.Trim()) {
         try { $config = $text | ConvertFrom-Json } catch {
@@ -42,6 +52,12 @@
     $target | Add-Member -NotePropertyName veganfit -NotePropertyValue $entry -Force
     [IO.File]::WriteAllText($file, ($config | ConvertTo-Json -Depth 32), $utf8)
     Write-Host "Conexión añadida a $file"
+
+    if ($mode -ceq 'oauth') {
+        if (Test-Path $tokenFile) { Write-Host "Ya no se usa el token guardado en ${tokenFile}: puedes borrarlo." }
+        Write-Host 'Falta un paso. Entra con tu cuenta de VeganFit ejecutando:  opencode mcp auth veganfit'
+        return
+    }
 
     $check = if ($env:VEGANFIT_CHECK_URL) { $env:VEGANFIT_CHECK_URL } else { $url }
     try {
