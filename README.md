@@ -4,43 +4,51 @@ Con esto tu asistente puede trabajar con tus clientes de VeganFit. Por ejemplo: 
 Antes de guardar nada te enseña una vista previa y te pide que confirmes.
 
 Son dos piezas: la **conexión** con VeganFit (MCP) y la **guía** que enseña al asistente a cargar planes (el *skill*
-`veganfit-nutri`).
+`veganfit-nutri`). Para conectar **entras con tu correo y contraseña de VeganFit**: no necesitas ningún token.
 
-| Usas… | Qué hay hoy |
-|---|---|
-| [Claude Code](#claude-code) | Conexión y guía en una sola orden |
-| [Claude Desktop](#claude-desktop) | Extensión (conexión) y un zip (guía) |
-| [opencode](#opencode) | Conexión y guía en una sola orden |
-| [claude.ai en el navegador](#claudeai-en-el-navegador) | Solo la guía: **no se puede conectar** |
-| [ChatGPT](docs/chatgpt.md) | **Todavía no se puede conectar** |
+La dirección de VeganFit es **`https://veganfit.es/mcp`**.
 
-## Cómo conseguir tu token
+| Usas… | Conexión | Guía |
+|---|---|---|
+| [Claude Code](#claude-code) | Plugin y *Authenticate* | Va en el plugin |
+| [claude.ai, Claude Desktop o el móvil](#claudeai-claude-desktop-y-móvil) | Conector personalizado | Subir un zip |
+| [ChatGPT](docs/chatgpt.md) | Plugin con tu servidor MCP (planes de empresa) | A mano |
+| [opencode](#opencode) | Instalador y `opencode mcp auth` | Va en el instalador |
 
-El token es tu contraseña personal para que el asistente entre en VeganFit en tu nombre. **No puedes generarlo tú**: lo
-crea el administrador de VeganFit y te lo envía. Pídeselo. Empieza por `vfmcp_` y normalmente caduca en un año.
+Si tu programa no permite entrar con cuenta, usa un [token personal](docs/token-alternativo.md).
 
-- No lo pegues **en el chat del asistente**, ni lo compartas. Solo en las casillas o preguntas que se indican abajo.
-- Si crees que alguien lo ha visto, avisa: se anula en el momento y te envían otro.
+## Cómo entras
+
+Cuando conectas, se abre en el navegador una página de VeganFit:
+
+1. **«Entrar en VeganFit»**: dice qué aplicación pide acceso, y tiene las casillas *Correo* y *Contraseña* y los botones
+   *Entrar* y *Cancelar*. Usa tu cuenta de nutricionista, la misma de la web.
+2. Después enseña lo que la aplicación podrá hacer (como nutricionista, ver y modificar datos de tus clientes) y los
+   botones **Permitir** y *Cancelar*.
+
+Escribe la contraseña **solo en esa página**, comprobando que la dirección empieza por `https://veganfit.es/`; nunca en el
+chat del asistente. La sesión caduca si pasas 30 días sin usarla y, como mucho, a los 180 días: entonces vuelves a
+entrar. Si crees que alguien tiene acceso, avisa al administrador: **cambiar la contraseña no cierra las sesiones ya
+abiertas**.
 
 <details>
-<summary>Para el administrador: cómo crear el token y mensaje para enviarlo</summary>
+<summary>Para el administrador: cuentas, cierre de sesiones y mensaje para enviar</summary>
 
-La cuenta debe existir en VeganFit, estar activa y tener rol de nutricionista. Desde `webapp/`, en el servidor:
+La cuenta debe existir en VeganFit, estar activa y tener rol de nutricionista. Para cerrar las sesiones de alguien (baja,
+o sospecha de robo de contraseña o de equipo), desde `webapp/` en el servidor:
 
 ```bash
-venv/bin/python -m mcp_server.manage_tokens create --email nutri@ejemplo.com --out ~/veganfit-token-nombre.txt \
-  --label "Nombre - asistente IA" --days 365
+venv/bin/python -m mcp_server.manage_tokens sessions --email nutri@ejemplo.com
+venv/bin/python -m mcp_server.manage_tokens revoke-sessions --email nutri@ejemplo.com
 ```
 
-El token queda en ese fichero (no se muestra por pantalla). Envíalo por un canal privado, borra el fichero y, si hace
-falta anularlo, usa `manage_tokens list` y `manage_tokens revoke <id>`.
+Desactivar la cuenta o cambiar la contraseña no basta: hay que revocar las sesiones.
 
 Mensaje propuesto:
 
-> Hola, ya puedes usar VeganFit desde tu asistente de IA. Tu token personal es el que te paso aparte (empieza por
-> `vfmcp_`). Es como una contraseña: no lo reenvíes ni lo pegues en el chat.
-> Sigue los pasos de tu aplicación aquí: https://github.com/clorofilo/veganfit-marketplace
-> Cuando termines, pídele al asistente «lista mis clientes». Caduca el ___; avísame antes y te doy otro.
+> Hola, ya puedes usar VeganFit desde tu asistente de IA. No necesitas ningún código: entras con tu correo y contraseña
+> de VeganFit. Sigue los pasos de tu aplicación aquí: https://github.com/clorofilo/veganfit-marketplace
+> Cuando termines, pídele al asistente «lista mis clientes».
 
 </details>
 
@@ -52,39 +60,61 @@ Mensaje propuesto:
 /plugin install veganfit-nutri --marketplace clorofilo/veganfit-marketplace
 ```
 
-**2. Responde a lo que pregunte:** pulsa `y` para añadir el catálogo, elige *Install for you* y, en la casilla
-**Token de VeganFit**, pega tu token y guarda (*Save*). No hay que tocar variables ni ficheros.
-
-Si tu versión es antigua y no admite la orden del paso 1, son dos:
+Pulsa `y` para añadir el catálogo y elige *Install for you*. Si tu versión es antigua y no admite esa orden, son dos:
 
 ```
 /plugin marketplace add clorofilo/veganfit-marketplace
 /plugin install veganfit-nutri@veganfit
 ```
 
-**Poner o cambiar el token** (también si cerraste la casilla sin rellenarla):
+**2. Entra con tu cuenta.** Escribe `/mcp`, elige `plugin:veganfit-nutri:veganfit` (aparece como *needs sign-in*) y
+pulsa **Authenticate**. Entra en la página de VeganFit que se abre y pulsa *Permitir*. Si no aparece en `/mcp`, cierra y
+vuelve a abrir Claude Code.
 
-```
-/plugin configure veganfit-nutri@veganfit
-```
+En un servidor sin navegador (por SSH), desde la terminal: `claude mcp login plugin:veganfit-nutri:veganfit --no-browser`.
 
-**Actualizar:** `/plugin marketplace update veganfit` y `/plugin update veganfit-nutri@veganfit`. Si tenías la versión
-0.1.0, con la variable `VEGANFIT_TOKEN`, pon después el token con la orden de arriba; la variable ya no se usa.
+**Salir:** `/mcp` → VeganFit → *Clear authentication*.
 
-## Claude Desktop
+**Actualizar:** `/plugin marketplace update veganfit` y `/plugin update veganfit-nutri@veganfit`. **Si venías de la 0.1.x
+con token**, después de actualizar haz el paso 2: el token ya no se usa.
 
-**1. La conexión.** Descarga **[veganfit.mcpb](https://github.com/clorofilo/veganfit-marketplace/releases/latest/download/veganfit.mcpb)**
-y ábrelo con doble clic (o arrástralo a *Ajustes → Extensiones*). Pulsa *Instalar*, pega tu token en la casilla
-**Token de VeganFit** y activa la extensión. No hace falta instalar Python ni nada más.
+## claude.ai, Claude Desktop y móvil
+
+El conector se añade a **tu cuenta de Claude**, así que sirve en la web y en las aplicaciones.
+
+> Los pasos salen de la
+> [ayuda de Anthropic](https://support.claude.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp),
+> consultada el 28-12-2026. **No se han probado con la aplicación real.** La ayuda da los nombres en inglés; en tu
+> pantalla pueden aparecer traducidos.
+
+**1. La conexión** (en claude.ai desde el navegador, o en Claude Desktop):
+
+1. Abre *Ajustes → Conectores* (<https://claude.ai/customize/connectors>).
+2. Pulsa **+ Add** (*Añadir*) → **Add custom connector** (*Añadir conector personalizado*).
+3. Escribe la dirección `https://veganfit.es/mcp` y pulsa **Continue**.
+4. En *Sign-in method* deja **OAuth** y pulsa **Add**.
+5. Pulsa **Connect** (*Conectar*) y entra en la página de VeganFit ([Cómo entras](#cómo-entras)).
+
+En una conversación: botón **+** (abajo a la izquierda) → **Connectors** → activa VeganFit.
+
+- **Planes:** Free (un solo conector personalizado), Pro, Max, Team y Enterprise.
+- **Team y Enterprise:** primero lo añade un propietario de la organización en
+  <https://claude.ai/admin-settings/connectors> (*Add → Custom → Web*); después cada nutricionista pulsa *Connect* y entra
+  con su propia cuenta.
+- **Móvil:** añádelo desde la web; según la ayuda, los conectores remotos funcionan también en las aplicaciones móviles.
+  Añadirlo desde el propio móvil no está documentado.
 
 **2. La guía.** Descarga **[veganfit-nutri-skill.zip](https://github.com/clorofilo/veganfit-marketplace/releases/latest/download/veganfit-nutri-skill.zip)**
 (sin descomprimirlo) y súbelo en *Personalizar → Skills → + → Subir skill* (según la versión: *Plugins → Añadir*).
 Necesitas tener activada la ejecución de código (*Ajustes → Capacidades*); en cuentas de equipo la activa el
 administrador.
 
+**Alternativa solo para Claude Desktop, con token:** la [extensión `.mcpb`](docs/token-alternativo.md#claude-desktop-extensión-mcpb).
+No actives a la vez la extensión y el conector: tendrías VeganFit dos veces.
+
 ## opencode
 
-Una línea, en una terminal. Te pide el token (no se ve al escribirlo) y deja instaladas la conexión y la guía.
+Una línea, en una terminal. Deja instaladas la conexión y la guía.
 
 Mac y Linux:
 
@@ -98,16 +128,16 @@ Windows (PowerShell):
 irm https://raw.githubusercontent.com/clorofilo/veganfit-marketplace/main/install-opencode.ps1 | iex
 ```
 
-Cierra y vuelve a abrir opencode. Para actualizar o cambiar el token, repite la misma línea.
+Después entra con tu cuenta (se abre el navegador) y abre opencode:
 
-El token se guarda en `~/.config/opencode/veganfit-token`. Si prefieres configurarlo a mano con la variable
-`VEGANFIT_TOKEN`, usa el fragmento de [`opencode/opencode.json`](opencode/opencode.json) y copia la carpeta
-[`veganfit-nutri`](plugins/veganfit-nutri/skills/veganfit-nutri) a `~/.config/opencode/skills/`.
+```bash
+opencode mcp auth veganfit
+```
 
-## claude.ai en el navegador
+Para actualizar, repite la línea del instalador. Para salir: `opencode mcp logout veganfit`.
 
-Puedes subir el zip de la guía, pero no la conexión: la extensión `.mcpb` es solo para Claude Desktop, y esta guía no
-incluye un conector web. Para trabajar con tus clientes usa una de las otras aplicaciones.
+A mano: copia [`opencode/opencode.json`](opencode/opencode.json) en tu configuración y la carpeta
+[`veganfit-nutri`](plugins/veganfit-nutri/skills/veganfit-nutri) en `~/.config/opencode/skills/`.
 
 ## Comprueba que funciona
 
@@ -121,10 +151,10 @@ Deben salir los tuyos. Después, haz la **primera carga de un plan con un client
 
 | Lo que ves | Qué hacer |
 |---|---|
-| `401`, «token no válido, caducado o revocado» | Revisa que esté completo (empieza por `vfmcp_`, sin espacios). Si lo está, habrá caducado o se habrá anulado: pide otro. |
-| Claude Code: no aparece VeganFit recién instalado | Falta el token: `/plugin configure veganfit-nutri@veganfit`. |
-| Cambiar el token | Claude Code: `/plugin configure veganfit-nutri@veganfit`. Claude Desktop: *Ajustes → Extensiones → VeganFit*. opencode: repite la línea de instalación. |
-| `403` o una página de Cloudflare | La protección de la web ha bloqueado la conexión. Ocurre con programas propios cuyo *User-Agent* es el de Python; las instalaciones de esta guía no lo usan. Prueba sin VPN y avisa al administrador. |
+| *needs sign-in*, *Needs authentication* o `401` | Falta entrar o la sesión ha caducado: repite el paso de entrar de tu aplicación. |
+| La página no acepta tu contraseña | Prueba en la web de VeganFit; si tampoco entra, recupérala allí. Tras varios intentos seguidos, espera 15 minutos. |
+| Has pulsado *Permitir* y no vuelve a la aplicación | Cierra esa página, repite la conexión y, si sigue igual, avisa al administrador con el nombre del navegador. |
+| `403` o una página de Cloudflare | La protección de la web ha bloqueado la conexión. Prueba sin VPN y avisa al administrador. |
 | `429`, «demasiadas peticiones» | Espera un minuto. |
 | `503` o no conecta | VeganFit no está disponible. Inténtalo en unos minutos. |
 | El asistente no encuentra a un cliente | Comprueba en la web que esté vinculado a ti. |
@@ -140,16 +170,15 @@ Deben salir los tuyos. Después, haz la **primera carga de un plan con un client
 - Comparte solo lo necesario. Puedes quitar del PDF nombres y datos que no hagan falta para el plan.
 - El servidor de VeganFit **no recibe ni guarda los documentos adjuntos**: el asistente los lee y envía únicamente los
   datos del plan.
-- Dónde queda tu token: Claude Desktop y Claude Code lo tratan como dato sensible (Claude Code usa el llavero en Mac y,
-  donde no lo hay, un fichero privado de tu usuario). opencode lo guarda en texto en un fichero de tu usuario. No uses un
-  ordenador compartido.
+- La aplicación guarda la sesión, no tu contraseña. No uses un ordenador compartido. Si usas
+  [token](docs/token-alternativo.md), ahí se explica dónde queda.
 
 ## Para quien mantiene este repositorio
 
 - El skill se escribe en el repositorio del servidor. Para traer una versión nueva: `scripts/sync-skill.sh RUTA` y commit.
 - La extensión se construye con `scripts/build-mcpb.sh`; tras cambiar `desktop/` sube la versión en
   `desktop/manifest.json` y publica una *release* con `dist/veganfit.mcpb` y `dist/veganfit-nutri-skill.zip`.
-- Pruebas: `node --test tests/proxy.test.mjs`, `python3 scripts/pack.py check` y `claude plugin validate .`.
+- Pruebas: `node --test tests/proxy.test.mjs`, `tests/install.test.sh bash` (o `pwsh`), `python3 scripts/pack.py check` y `claude plugin validate .`.
 - Qué está probado y qué no: [docs/ESTADO.md](docs/ESTADO.md).
 
 El servidor no está en este repositorio. Licencia: [LICENSE](LICENSE).

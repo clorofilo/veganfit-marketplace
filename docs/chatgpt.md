@@ -1,35 +1,44 @@
 # VeganFit en ChatGPT
 
-**Hoy no se puede conectar ChatGPT con VeganFit.** No es un fallo de tu configuración.
+VeganFit ya permite entrar con tu cuenta (OAuth), que es lo que ChatGPT necesita. **No se ha probado desde ChatGPT**: los
+pasos salen de la documentación de OpenAI consultada el 28-12-2026.
 
-## Por qué
+## Qué plan hace falta
 
-VeganFit identifica a cada nutricionista con un token enviado en una cabecera. La documentación de OpenAI consultada el
-28-12-2026 solo ofrece, para servidores MCP propios, **OAuth**, **sin autenticación** u «OAuth o sin autenticación»; no
-ofrece pegar un token o una cabecera. VeganFit todavía no tiene OAuth.
+- La ayuda de OpenAI ofrece los servidores MCP propios en **ChatGPT Business, Enterprise y Edu**, **en la web** (no en el
+  móvil). Free, Go, Plus y Pro no aparecen; no hemos comprobado si tienen la opción.
+- En **Business** solo administradores y propietarios pueden crear y publicar el plugin. En Enterprise/Edu el
+  administrador puede dejar que otros miembros creen conexiones, pero solo administradores y propietarios lo publican.
+- ChatGPT admite herramientas de lectura y de escritura; las de escritura piden confirmación por defecto y, en un espacio
+  de trabajo, puede que el administrador tenga que activarlas.
 
-No pongas el token en la dirección del servidor ni en el chat, y no uses intermediarios de terceros para saltarte esto:
-les entregarías el acceso a los datos de tus clientes.
+## Pasos
 
-## Cuando VeganFit tenga OAuth
+No hace falta activar el modo desarrollador. Los nombres están en inglés, como en la documentación.
 
-Según la misma documentación:
+1. En la web, abre <https://chatgpt.com/plugins>.
+2. Pulsa **+** → **Add custom MCP server**.
+3. Ponle nombre (por ejemplo, *VeganFit*).
+4. En **Connection**, escribe la **Server URL**: `https://veganfit.es/mcp`
+5. En autenticación elige **OAuth**. No hay que rellenar identificador ni secreto de cliente.
+6. Marca **I understand and want to continue** y pulsa **Create as a plugin**.
+7. Cuando se abra la página de VeganFit, [entra con tu cuenta](../README.md#cómo-entras) y pulsa *Permitir*.
 
-- El conector MCP propio está disponible en ChatGPT **Business, Enterprise y Edu**, en la web (no en el móvil). Los planes
-  personales (Free, Plus, Pro) no figuran.
-- En Business solo pueden crearlo los administradores de la cuenta. En Enterprise/Edu el administrador puede permitirlo
-  a otros miembros.
-- Se añade en *Plugins → + → Add custom MCP server*, con la dirección `https://veganfit.es/mcp/` y autenticación OAuth.
-  Ya no hace falta activar el modo desarrollador.
+Cada persona entra con **su propia** cuenta de VeganFit. Si al publicar el plugin se pidiera compartir una sola conexión
+para todo el equipo, no lo hagas: los demás verían los clientes de quien entró.
 
-Esto está sin probar: no es una promesa de que vaya a funcionar.
+Para comprobarlo, escribe: «lista mis clientes».
 
 ## La guía (skill)
 
-ChatGPT Business y Enterprise/Edu tienen *skills*, pero no hemos probado a subir el nuestro, y **sin conexión no puede
-leer ni guardar nada en VeganFit**. Cuando haya conexión, si no puedes usar el skill, crea un proyecto y pega en sus
-instrucciones el texto de [SKILL.md](../plugins/veganfit-nutri/skills/veganfit-nutri/SKILL.md) desde «Reglas que no se
-saltan» hasta el final de «Cuándo preguntar».
+No hemos probado a subir nuestro *skill* a ChatGPT. Si no puedes, crea un proyecto y pega en sus instrucciones el texto de
+[SKILL.md](../plugins/veganfit-nutri/skills/veganfit-nutri/SKILL.md) desde «Reglas que no se saltan» hasta el final de
+«Cuándo preguntar».
 
-Con ese texto y sin conexión, ChatGPT puede como mucho ayudarte a ordenar un plan que luego metas tú en la web. Recuerda
-que los datos de tus clientes pasan igualmente por OpenAI.
+Recuerda que los datos de tus clientes pasan por OpenAI.
+
+## Fuentes
+
+- <https://help.openai.com/en/articles/12584461-developer-mode-apps-and-full-mcp-connectors-in-chatgpt-beta>
+- <https://developers.openai.com/api/docs/guides/developer-mode>
+- <https://developers.openai.com/apps-sdk/build/auth>
