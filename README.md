@@ -46,45 +46,30 @@ Mensaje propuesto:
 
 ## Claude Code
 
-**1. Instala** (escribe esto dentro de Claude Code):
+**1. Escribe esto dentro de Claude Code:**
 
 ```
 /plugin install veganfit-nutri --marketplace clorofilo/veganfit-marketplace
 ```
 
-Si tu versión es antigua y no lo admite, son dos órdenes:
+**2. Responde a lo que pregunte:** pulsa `y` para añadir el catálogo, elige *Install for you* y, en la casilla
+**Token de VeganFit**, pega tu token y guarda (*Save*). No hay que tocar variables ni ficheros.
+
+Si tu versión es antigua y no admite la orden del paso 1, son dos:
 
 ```
 /plugin marketplace add clorofilo/veganfit-marketplace
 /plugin install veganfit-nutri@veganfit
 ```
 
-**2. Guarda tu token** (una vez). Abre una terminal, pega la línea de tu sistema y después, cuando lo pida, el token.
+**Poner o cambiar el token** (también si cerraste la casilla sin rellenarla):
 
-Mac:
-
-```bash
-read -rs "t?Pega tu token y pulsa Intro: " && printf 'export VEGANFIT_TOKEN=%s\n' "$t" >> ~/.zshrc; unset t; echo
+```
+/plugin configure veganfit-nutri@veganfit
 ```
 
-Linux:
-
-```bash
-read -rsp "Pega tu token y pulsa Intro: " t && printf 'export VEGANFIT_TOKEN=%s\n' "$t" >> ~/.bashrc; unset t; echo
-```
-
-Windows (PowerShell):
-
-```powershell
-[Environment]::SetEnvironmentVariable('VEGANFIT_TOKEN', (Read-Host 'Pega tu token y pulsa Intro'), 'User')
-```
-
-**3. Cierra la terminal, abre otra y arranca Claude Code.**
-
-Si usas Claude Code sin terminal (aplicación de escritorio o editor) y no ve el token, ponlo en el fichero
-`~/.claude/settings.json`, dentro de `"env"`: `{ "env": { "VEGANFIT_TOKEN": "vfmcp_..." } }`.
-
-**Actualizar:** `/plugin marketplace update veganfit` y `/plugin update veganfit-nutri@veganfit`.
+**Actualizar:** `/plugin marketplace update veganfit` y `/plugin update veganfit-nutri@veganfit`. Si tenías la versión
+0.1.0, con la variable `VEGANFIT_TOKEN`, pon después el token con la orden de arriba; la variable ya no se usa.
 
 ## Claude Desktop
 
@@ -137,13 +122,13 @@ Deben salir los tuyos. Después, haz la **primera carga de un plan con un client
 | Lo que ves | Qué hacer |
 |---|---|
 | `401`, «token no válido, caducado o revocado» | Revisa que esté completo (empieza por `vfmcp_`, sin espacios). Si lo está, habrá caducado o se habrá anulado: pide otro. |
-| Claude Code: «Failed to connect… HTTP 401» recién instalado | Falta `VEGANFIT_TOKEN` o no has abierto una terminal nueva (paso 2 y 3). |
-| Cambiar el token | Claude Code: repite el paso 2. Claude Desktop: *Ajustes → Extensiones → VeganFit*. opencode: repite la línea de instalación. |
+| Claude Code: no aparece VeganFit recién instalado | Falta el token: `/plugin configure veganfit-nutri@veganfit`. |
+| Cambiar el token | Claude Code: `/plugin configure veganfit-nutri@veganfit`. Claude Desktop: *Ajustes → Extensiones → VeganFit*. opencode: repite la línea de instalación. |
 | `403` o una página de Cloudflare | La protección de la web ha bloqueado la conexión. Ocurre con programas propios cuyo *User-Agent* es el de Python; las instalaciones de esta guía no lo usan. Prueba sin VPN y avisa al administrador. |
 | `429`, «demasiadas peticiones» | Espera un minuto. |
 | `503` o no conecta | VeganFit no está disponible. Inténtalo en unos minutos. |
 | El asistente no encuentra a un cliente | Comprueba en la web que esté vinculado a ti. |
-| No aparece la herramienta de planes (`find_client`…) | El servidor puede no estar actualizado todavía: avisa al administrador. |
+| El asistente dice que no tiene herramientas para cargar planes | Cierra y vuelve a abrir la aplicación. Si sigue igual, avisa al administrador. |
 
 ## Privacidad y RGPD
 
@@ -155,8 +140,9 @@ Deben salir los tuyos. Después, haz la **primera carga de un plan con un client
 - Comparte solo lo necesario. Puedes quitar del PDF nombres y datos que no hagan falta para el plan.
 - El servidor de VeganFit **no recibe ni guarda los documentos adjuntos**: el asistente los lee y envía únicamente los
   datos del plan.
-- Dónde queda tu token: Claude Desktop lo guarda como dato sensible; en Claude Code y opencode queda en texto en un
-  fichero de tu usuario. No uses un ordenador compartido.
+- Dónde queda tu token: Claude Desktop y Claude Code lo tratan como dato sensible (Claude Code usa el llavero en Mac y,
+  donde no lo hay, un fichero privado de tu usuario). opencode lo guarda en texto en un fichero de tu usuario. No uses un
+  ordenador compartido.
 
 ## Para quien mantiene este repositorio
 

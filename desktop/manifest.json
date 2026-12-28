@@ -2,7 +2,7 @@
   "manifest_version": "0.3",
   "name": "veganfit",
   "display_name": "VeganFit",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Conecta Claude con VeganFit para gestionar los planes de comidas de tus clientes",
   "author": { "name": "VeganFit", "url": "https://veganfit.es" },
   "homepage": "https://github.com/clorofilo/veganfit-marketplace",

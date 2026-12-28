@@ -6,7 +6,7 @@ const { createInterface } = require("node:readline");
 
 const DEFAULT_URL = "https://veganfit.es/mcp-json";
 const TIMEOUT_MS = 60_000;
-const USER_AGENT = "veganfit-mcpb/0.1";
+const USER_AGENT = "veganfit-mcpb/0.1.1";
 const HTTP_ERRORS = {
   401: "El token de VeganFit no es válido: está mal copiado, ha caducado o se ha revocado. Pide uno nuevo y cámbialo en los ajustes de la extensión.",
   403: "El servidor ha rechazado la conexión (403).",
