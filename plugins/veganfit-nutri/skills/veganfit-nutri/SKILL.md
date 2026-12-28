@@ -156,6 +156,11 @@ Solo con su "sí": la misma llamada con `dry_run: false` y `preview_id`.
 
 Dudas propias de este PDF que hay que preguntar: peso de tortillas, tostadas Wasa, tortitas de arroz y scoop de proteína; "3 aceite de oliva" (sin unidad); si incluir la columna "Snack premenstrual".
 
+## Conectar
+
+- **Con tu cuenta (OAuth)**: en Claude, ChatGPT u opencode añade el conector con la URL `https://veganfit.es/mcp` y entra con tu correo y contraseña de VeganFit; la app enseña lo que podrá hacer antes de permitirlo.
+- **Con un token personal** (`vfmcp_`, para clientes sin OAuth): sigue valiendo como hasta ahora, en la cabecera `Authorization: Bearer`.
+
 ## Uso fuera de Claude
 
 - **opencode** y **Claude**: copia la carpeta `veganfit-nutri` en `.claude/skills/` (proyecto o `~`) y conecta el MCP.
