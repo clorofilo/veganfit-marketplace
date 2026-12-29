@@ -29,11 +29,13 @@ para todo el equipo, no lo hagas: los demás verían los clientes de quien entr�
 
 Para comprobarlo, escribe: «lista mis clientes».
 
-## La guía (skill)
+## Las guías (skills)
 
-No hemos probado a subir nuestro *skill* a ChatGPT. Si no puedes, crea un proyecto y pega en sus instrucciones el texto de
+No hemos probado a subir nuestros *skills* a ChatGPT. Si no puedes, crea un proyecto y pega en sus instrucciones el texto de
 [SKILL.md](../plugins/veganfit-nutri/skills/veganfit-nutri/SKILL.md) desde «Reglas que no se saltan» hasta el final de
-«Cuándo preguntar».
+«Cuándo preguntar». Para entrenamientos, añade el de
+[rutinas](../plugins/veganfit-nutri/skills/veganfit-rutinas/SKILL.md) desde «Reglas que no se saltan» hasta el final de
+«Cómo hablar».
 
 Recuerda que los datos de tus clientes pasan por OpenAI.
 

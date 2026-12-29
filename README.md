@@ -1,21 +1,34 @@
 # VeganFit para tu asistente de IA (nutricionistas)
 
-Con esto tu asistente puede trabajar con tus clientes de VeganFit. Por ejemplo: «pon a Ana el plan de este PDF».
-Antes de guardar nada te enseña una vista previa y te pide que confirmes.
+Con esto tu asistente puede trabajar con tus clientes de VeganFit. Por ejemplo: «pon a Ana el plan de este PDF» o
+«súbele a Ana una serie en la sentadilla». Antes de guardar nada te enseña una vista previa y te pide que confirmes.
 
-Son dos piezas: la **conexión** con VeganFit (MCP) y la **guía** que enseña al asistente a cargar planes (el *skill*
-`veganfit-nutri`). Para conectar **entras con tu correo y contraseña de VeganFit**: no necesitas ningún token.
+Son dos piezas: la **conexión** con VeganFit (MCP) y las **guías** (*skills*) que enseñan al asistente a usarla:
+`veganfit-nutri` para planes de comidas y `veganfit-rutinas` para entrenamientos. Para conectar **entras con tu correo y contraseña de VeganFit**: no necesitas ningún token.
 
 La dirección de VeganFit es **`https://veganfit.es/mcp`**.
 
-| Usas… | Conexión | Guía |
+| Usas… | Conexión | Guías |
 |---|---|---|
-| [Claude Code](#claude-code) | Plugin y *Authenticate* | Va en el plugin |
-| [claude.ai, Claude Desktop o el móvil](#claudeai-claude-desktop-y-móvil) | Conector personalizado | Subir un zip |
+| [Claude Code](#claude-code) | Plugin y *Authenticate* | Van en el plugin |
+| [claude.ai, Claude Desktop o el móvil](#claudeai-claude-desktop-y-móvil) | Conector personalizado | Subir dos zips |
 | [ChatGPT](docs/chatgpt.md) | Plugin con tu servidor MCP (planes de empresa) | A mano |
-| [opencode](#opencode) | Instalador y `opencode mcp auth` | Va en el instalador |
+| [opencode](#opencode) | Instalador y `opencode mcp auth` | Van en el instalador |
 
 Si tu programa no permite entrar con cuenta, usa un [token personal](docs/token-alternativo.md).
+
+## Rutinas de entrenamiento
+
+Con la conexión, el asistente tiene estas herramientas:
+
+| Para | Herramientas |
+|---|---|
+| Buscar y consultar | `find_client`, `search_exercises`, `get_client_routine`, `get_client_workout_sessions` |
+| Tus plantillas | `list_routine_templates`, `get_routine_template`, `upsert_routine_template`, `edit_routine_template`, `archive_routine_template` |
+| La rutina de un cliente | `assign_routines_to_client`, `edit_client_routine`, `refresh_client_routine_from_template`, `unassign_client_routine` |
+| Ejercicios propios | `create_exercise` |
+
+Cada cliente tiene **su propia copia**: cambiar una plantilla no cambia las copias.
 
 ## Cómo entras
 
@@ -104,8 +117,9 @@ En una conversación: botón **+** (abajo a la izquierda) → **Connectors** →
 - **Móvil:** añádelo desde la web; según la ayuda, los conectores remotos funcionan también en las aplicaciones móviles.
   Añadirlo desde el propio móvil no está documentado.
 
-**2. La guía.** Descarga **[veganfit-nutri-skill.zip](https://github.com/clorofilo/veganfit-marketplace/releases/latest/download/veganfit-nutri-skill.zip)**
-(sin descomprimirlo) y súbelo en *Personalizar → Skills → + → Subir skill* (según la versión: *Plugins → Añadir*).
+**2. Las guías.** Descarga **[veganfit-nutri-skill.zip](https://github.com/clorofilo/veganfit-marketplace/releases/latest/download/veganfit-nutri-skill.zip)**
+y **[veganfit-rutinas-skill.zip](https://github.com/clorofilo/veganfit-marketplace/releases/latest/download/veganfit-rutinas-skill.zip)**
+(sin descomprimirlos) y súbelos, uno a uno, en *Personalizar → Skills → + → Subir skill* (según la versión: *Plugins → Añadir*).
 Necesitas tener activada la ejecución de código (*Ajustes → Capacidades*); en cuentas de equipo la activa el
 administrador.
 
@@ -114,7 +128,7 @@ No actives a la vez la extensión y el conector: tendrías VeganFit dos veces.
 
 ## opencode
 
-Una línea, en una terminal. Deja instaladas la conexión y la guía.
+Una línea, en una terminal. Deja instaladas la conexión y las dos guías.
 
 Mac y Linux:
 
@@ -136,8 +150,9 @@ opencode mcp auth veganfit
 
 Para actualizar, repite la línea del instalador. Para salir: `opencode mcp logout veganfit`.
 
-A mano: copia [`opencode/opencode.json`](opencode/opencode.json) en tu configuración y la carpeta
-[`veganfit-nutri`](plugins/veganfit-nutri/skills/veganfit-nutri) en `~/.config/opencode/skills/`.
+A mano: copia [`opencode/opencode.json`](opencode/opencode.json) en tu configuración y las carpetas
+[`veganfit-nutri`](plugins/veganfit-nutri/skills/veganfit-nutri) y
+[`veganfit-rutinas`](plugins/veganfit-nutri/skills/veganfit-rutinas) en `~/.config/opencode/skills/`.
 
 ## Comprueba que funciona
 
@@ -158,7 +173,7 @@ Deben salir los tuyos. Después, haz la **primera carga de un plan con un client
 | `429`, «demasiadas peticiones» | Espera un minuto. |
 | `503` o no conecta | VeganFit no está disponible. Inténtalo en unos minutos. |
 | El asistente no encuentra a un cliente | Comprueba en la web que esté vinculado a ti. |
-| El asistente dice que no tiene herramientas para cargar planes | Cierra y vuelve a abrir la aplicación. Si sigue igual, avisa al administrador. |
+| El asistente dice que no tiene herramientas para cargar planes o rutinas | Cierra y vuelve a abrir la aplicación. Si sigue igual, avisa al administrador. |
 
 ## Privacidad y RGPD
 
@@ -169,15 +184,17 @@ Deben salir los tuyos. Después, haz la **primera carga de un plan con un client
   tus conversaciones para entrenar).
 - Comparte solo lo necesario. Puedes quitar del PDF nombres y datos que no hagan falta para el plan.
 - El servidor de VeganFit **no recibe ni guarda los documentos adjuntos**: el asistente los lee y envía únicamente los
-  datos del plan.
+  datos del plan o de la rutina.
 - La aplicación guarda la sesión, no tu contraseña. No uses un ordenador compartido. Si usas
   [token](docs/token-alternativo.md), ahí se explica dónde queda.
 
 ## Para quien mantiene este repositorio
 
-- El skill se escribe en el repositorio del servidor. Para traer una versión nueva: `scripts/sync-skill.sh RUTA` y commit.
+- Los skills se escriben en el repositorio del servidor. Para traer una versión nueva: `scripts/sync-skill.sh RUTA` (una vez
+  por skill) y commit.
 - La extensión se construye con `scripts/build-mcpb.sh`; tras cambiar `desktop/` sube la versión en
-  `desktop/manifest.json` y publica una *release* con `dist/veganfit.mcpb` y `dist/veganfit-nutri-skill.zip`.
+  `desktop/manifest.json` y publica una *release* con `dist/veganfit.mcpb`, `dist/veganfit-nutri-skill.zip`,
+  `dist/veganfit-rutinas-skill.zip` y sus `SHA256SUMS`. Si cambia un skill, también hay *release* nueva.
 - Pruebas: `node --test tests/proxy.test.mjs`, `tests/install.test.sh bash` (o `pwsh`), `python3 scripts/pack.py check` y `claude plugin validate .`.
 - Qué está probado y qué no: [docs/ESTADO.md](docs/ESTADO.md).
 

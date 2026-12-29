@@ -1,6 +1,16 @@
-# Estado de v0.2.0 (28-12-2026)
+# Estado de v0.3.0 (29-12-2026)
 
 Versiones usadas: Claude Code 2.1.358, opencode 1.19.6, mcpb 2.1.2, Node 22, PowerShell 7.7.1, Linux arm64.
+
+## Novedad de la 0.3.0: rutinas de entrenamiento
+
+Segundo skill, `veganfit-rutinas`, en el plugin, en `dist/veganfit-rutinas-skill.zip` y en los instaladores de opencode;
+`veganfit-nutri` remite a él para los entrenamientos. Las herramientas están en el servidor, ya desplegadas (no se ha
+llamado a ninguna desde este repositorio).
+
+Probado el 29-12-2026 con Claude Code 2.1.358 y PowerShell 7.5.4: los dos zips (`pack.py check`), `claude plugin validate`,
+instalar el plugin en un HOME temporal (aparecen los dos skills), los instaladores en bash y PowerShell, el lanzador,
+`shellcheck`. Lo que sigue en las tablas es de la 0.2.0 y no se ha repetido contra producción.
 
 ## Probado de verdad contra producción (sin iniciar sesión)
 
@@ -27,14 +37,15 @@ La prueba de opencode dejó un cliente registrado sin sesión en producción (no
 - **Conexión real desde claude.ai, Claude Desktop, el móvil o ChatGPT.** Los pasos salen de la documentación.
 - **Iniciar sesión hasta el final** desde Claude Code u opencode: no he usado ninguna cuenta ni contraseña. No se sabe si
   la vuelta a la aplicación funciona en todos los navegadores (ver riesgo de `form-action` en el informe del servidor).
-- Cargar un plan con un modelo real siguiendo el skill.
+- Cargar un plan o una rutina con un modelo real siguiendo los skills.
 - Windows y macOS, Windows PowerShell 5.1, Safari y Firefox.
 - La orden con token de `claude mcp add` de [token-alternativo.md](token-alternativo.md) contra producción con un token
   válido.
 
 ## Antes de dárselo a un nutricionista
 
-1. Conectar desde claude.ai con una cuenta de prueba de nutricionista, «lista mis clientes» y cargar un plan de prueba.
+1. Conectar desde claude.ai con una cuenta de prueba de nutricionista, «lista mis clientes», cargar un plan de prueba y asignar una rutina
+   de prueba.
 2. Lo mismo desde Claude Code, y desde ChatGPT si alguien usa un plan de empresa.
 
 ## Decisiones

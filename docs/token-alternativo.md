@@ -38,7 +38,8 @@ claude mcp add --transport http --scope user veganfit https://veganfit.es/mcp \
   --header 'Authorization: Bearer ${VEGANFIT_TOKEN}'
 ```
 
-La guía: copia la carpeta [`veganfit-nutri`](../plugins/veganfit-nutri/skills/veganfit-nutri) en `~/.claude/skills/`.
+Las guías: copia las carpetas [`veganfit-nutri`](../plugins/veganfit-nutri/skills/veganfit-nutri) y
+[`veganfit-rutinas`](../plugins/veganfit-nutri/skills/veganfit-rutinas) en `~/.claude/skills/`.
 
 ## Claude Desktop: extensión `.mcpb`
 
@@ -46,7 +47,7 @@ La guía: copia la carpeta [`veganfit-nutri`](../plugins/veganfit-nutri/skills/v
    y ábrelo con doble clic (o arrástralo a *Ajustes → Extensiones*).
 2. Pulsa *Instalar*, pega tu token en la casilla **Token de VeganFit** y activa la extensión. No hace falta instalar
    Python ni nada más.
-3. Sube la guía como se explica en el [README](../README.md#claudeai-claude-desktop-y-móvil).
+3. Sube las guías como se explica en el [README](../README.md#claudeai-claude-desktop-y-móvil).
 
 No se ha probado con la aplicación real. Claude Desktop guarda el token como dato sensible.
 
