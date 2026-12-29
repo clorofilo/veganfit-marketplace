@@ -28,7 +28,7 @@ jobs:
           jq -e 'has("userConfig") | not' plugins/veganfit-nutri/.claude-plugin/plugin.json
           jq -e '.mcp.veganfit == {"type":"remote","url":"https://veganfit.es/mcp"}' opencode/opencode.json
           if git grep -nE 'vfmcp_[A-Za-z0-9_-]{43}|vfoat_[A-Za-z0-9_-]{20,}'; then echo "Hay un token en el repo"; exit 1; fi
-      - name: El zip coincide con el skill del plugin
+      - name: Los zips coinciden con los skills del plugin
         run: python3 scripts/pack.py check
       - name: Extensión de Claude Desktop
         run: scripts/build-mcpb.sh
