@@ -2,7 +2,7 @@
   "manifest_version": "0.3",
   "name": "veganfit",
   "display_name": "VeganFit",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Alternativa con token. Lo recomendado es el conector personalizado https://veganfit.es/mcp",
   "author": { "name": "VeganFit", "url": "https://veganfit.es" },
   "homepage": "https://github.com/clorofilo/veganfit-marketplace",

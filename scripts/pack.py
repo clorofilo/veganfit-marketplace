@@ -1,7 +1,7 @@
 """Empaqueta con fechas y permisos fijos: mismo contenido, mismo fichero.
 
-pack.py skill       genera dist/veganfit-nutri-skill.zip
-pack.py check       comprueba que ese zip coincide con el skill del plugin
+pack.py skill       genera un zip por skill: dist/<skill>-skill.zip (nutri y rutinas)
+pack.py check       comprueba que esos zips coinciden con los skills del plugin
 pack.py mcpb        genera dist/veganfit.mcpb
 """
 
@@ -10,9 +10,13 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SKILL = ROOT / "plugins/veganfit-nutri/skills/veganfit-nutri/SKILL.md"
-SKILL_ZIP = ROOT / "dist/veganfit-nutri-skill.zip"
-SKILL_ENTRY = "veganfit-nutri/SKILL.md"  # claude.ai exige que la carpeta del skill sea la raíz del zip
+SKILLS_DIR = ROOT / "plugins/veganfit-nutri/skills"
+SKILLS = ("veganfit-nutri", "veganfit-rutinas")
+
+
+def skill_files(name):
+    """(zip, entrada, fuente). claude.ai exige que la carpeta del skill sea la raíz del zip."""
+    return ROOT / f"dist/{name}-skill.zip", f"{name}/SKILL.md", SKILLS_DIR / name / "SKILL.md"
 
 
 def write_zip(path, files):
@@ -26,14 +30,23 @@ def write_zip(path, files):
 
 
 def skill():
-    write_zip(SKILL_ZIP, [(SKILL_ENTRY, SKILL)])
+    for name in SKILLS:
+        path, entry, source = skill_files(name)
+        write_zip(path, [(entry, source)])
 
 
 def check():
-    with zipfile.ZipFile(SKILL_ZIP) as archive:
-        if archive.namelist() != [SKILL_ENTRY] or archive.read(SKILL_ENTRY) != SKILL.read_bytes():
-            sys.exit("El zip no coincide con el skill del plugin: ejecuta scripts/sync-skill.sh")
-    print("El zip coincide con el skill del plugin.")
+    found = sorted(path.name for path in SKILLS_DIR.iterdir())
+    if found != sorted(SKILLS):
+        sys.exit(f"Los skills del plugin no son los que se empaquetan: {found}")
+    for name in SKILLS:
+        path, entry, source = skill_files(name)
+        if not path.is_file():
+            sys.exit(f"Falta {path.name}: ejecuta scripts/sync-skill.sh")
+        with zipfile.ZipFile(path) as archive:
+            if archive.namelist() != [entry] or archive.read(entry) != source.read_bytes():
+                sys.exit(f"{path.name} no coincide con el skill del plugin: ejecuta scripts/sync-skill.sh")
+        print(f"{path.name} coincide con el skill del plugin.")
 
 
 def mcpb():

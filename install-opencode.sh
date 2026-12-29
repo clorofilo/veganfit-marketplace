@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Instala el MCP de VeganFit y el skill veganfit-nutri en opencode (macOS y Linux).
+# Instala el MCP de VeganFit y los skills veganfit-nutri y veganfit-rutinas en opencode (macOS y Linux).
 #   curl -fsSL https://raw.githubusercontent.com/clorofilo/veganfit-marketplace/main/install-opencode.sh | bash
 # Por defecto se entra con la cuenta de VeganFit (OAuth). Con VEGANFIT_MODE=token usa un token personal.
 set -euo pipefail
@@ -9,7 +9,7 @@ main() {
   local base=${VEGANFIT_RAW_BASE:-https://raw.githubusercontent.com/clorofilo/veganfit-marketplace/main}
   local url=https://veganfit.es/mcp
   local dir=${XDG_CONFIG_HOME:-$HOME/.config}/opencode
-  local mode=${VEGANFIT_MODE:-oauth} token='' entry
+  local mode=${VEGANFIT_MODE:-oauth} token='' entry skill
 
   command -v curl >/dev/null || { echo "Hace falta curl." >&2; return 1; }
   case $mode in
@@ -29,14 +29,17 @@ main() {
   esac
 
   umask 077
-  mkdir -p "$dir/skills/veganfit-nutri"
+  mkdir -p "$dir"
   if [ "$mode" = token ]; then
     printf '%s' "$token" >"$dir/veganfit-token"
     chmod 600 "$dir/veganfit-token"
   fi
-  curl -fsSL "$base/plugins/veganfit-nutri/skills/veganfit-nutri/SKILL.md" -o "$dir/skills/veganfit-nutri/SKILL.md.tmp"
-  mv "$dir/skills/veganfit-nutri/SKILL.md.tmp" "$dir/skills/veganfit-nutri/SKILL.md"
-  echo "Skill instalado en $dir/skills/veganfit-nutri"
+  for skill in veganfit-nutri veganfit-rutinas; do
+    mkdir -p "$dir/skills/$skill"
+    curl -fsSL "$base/plugins/veganfit-nutri/skills/$skill/SKILL.md" -o "$dir/skills/$skill/SKILL.md.tmp"
+    mv "$dir/skills/$skill/SKILL.md.tmp" "$dir/skills/$skill/SKILL.md"
+    echo "Skill instalado en $dir/skills/$skill"
+  done
 
   write_config "$dir" "$entry" || {
     echo "No he podido editar tu configuración sin riesgo. Añade esto a mano dentro de \"mcp\" en $dir/opencode.json:" >&2

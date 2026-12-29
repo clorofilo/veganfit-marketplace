@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Prueba los instaladores de opencode en un HOME temporal, sin salir a internet: el skill lo sirve un HTTP local desde el repo.
+# Prueba los instaladores de opencode en un HOME temporal, sin salir a internet: los skills los sirve un HTTP local desde el repo.
 #   tests/install.test.sh bash|pwsh
 set -euo pipefail
 root=$(cd "$(dirname "$0")/.." && pwd)
@@ -29,7 +29,9 @@ echo "== $shell: OAuth en limpio, aunque haya VEGANFIT_TOKEN en el entorno"
 run -u VEGANFIT_MODE VEGANFIT_TOKEN="$token"
 check "$oauth"
 test ! -e "$tmp/opencode/veganfit-token"
-cmp "$root/plugins/veganfit-nutri/skills/veganfit-nutri/SKILL.md" "$tmp/opencode/skills/veganfit-nutri/SKILL.md"
+for skill in veganfit-nutri veganfit-rutinas; do
+  cmp "$root/plugins/veganfit-nutri/skills/$skill/SKILL.md" "$tmp/opencode/skills/$skill/SKILL.md"
+done
 
 echo "== $shell: modo token"
 run VEGANFIT_MODE=token VEGANFIT_TOKEN="$token"

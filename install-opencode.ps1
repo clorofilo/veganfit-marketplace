@@ -1,4 +1,4 @@
-# Instala el MCP de VeganFit y el skill veganfit-nutri en opencode (Windows).
+# Instala el MCP de VeganFit y los skills veganfit-nutri y veganfit-rutinas en opencode (Windows).
 #   irm https://raw.githubusercontent.com/clorofilo/veganfit-marketplace/main/install-opencode.ps1 | iex
 # Por defecto se entra con la cuenta de VeganFit (OAuth). Con $env:VEGANFIT_MODE='token' usa un token personal.
 # Sin "exit": con iex cerraría la ventana de PowerShell.
@@ -24,13 +24,16 @@
         if ($token -cnotmatch '^vfmcp_[A-Za-z0-9_-]{43}$') { throw 'Eso no parece un token de VeganFit (empieza por vfmcp_).' }
     }
 
-    $skillDir = Join-Path $dir 'skills/veganfit-nutri'
-    New-Item -ItemType Directory -Force -Path $skillDir | Out-Null
+    New-Item -ItemType Directory -Force -Path $dir | Out-Null
     $tokenFile = Join-Path $dir 'veganfit-token'
     if ($mode -ceq 'token') { [IO.File]::WriteAllText($tokenFile, $token, $utf8) }
-    # -OutFile guarda los bytes tal cual: los acentos no se estropean
-    Invoke-WebRequest -UseBasicParsing -Uri "$base/plugins/veganfit-nutri/skills/veganfit-nutri/SKILL.md" -OutFile (Join-Path $skillDir 'SKILL.md')
-    Write-Host "Skill instalado en $skillDir"
+    foreach ($skill in 'veganfit-nutri', 'veganfit-rutinas') {
+        $skillDir = Join-Path $dir "skills/$skill"
+        New-Item -ItemType Directory -Force -Path $skillDir | Out-Null
+        # -OutFile guarda los bytes tal cual: los acentos no se estropean
+        Invoke-WebRequest -UseBasicParsing -Uri "$base/plugins/veganfit-nutri/skills/$skill/SKILL.md" -OutFile (Join-Path $skillDir 'SKILL.md')
+        Write-Host "Skill instalado en $skillDir"
+    }
 
     $file = Join-Path $dir 'opencode.json'
     $entry = [pscustomobject]@{ type = 'remote'; url = $url }

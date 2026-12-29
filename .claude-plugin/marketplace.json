@@ -6,7 +6,7 @@
     {
       "name": "veganfit-nutri",
       "source": "./plugins/veganfit-nutri",
-      "description": "Conecta tu agente con VeganFit y carga planes de comidas de tus clientes"
+      "description": "Conecta tu agente con VeganFit: planes de comidas y rutinas de entrenamiento de tus clientes"
     }
   ]
 }
