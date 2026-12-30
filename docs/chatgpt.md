@@ -27,19 +27,21 @@ No hace falta activar el modo desarrollador. Los nombres están en inglés, como
 Cada persona entra con **su propia** cuenta de VeganFit. Si al publicar el plugin se pidiera compartir una sola conexión
 para todo el equipo, no lo hagas: los demás verían los clientes de quien entró.
 
-Para comprobarlo, escribe: «lista mis clientes».
+Para comprobarlo, escribe: «¿qué puedo hacer en VeganFit?».
 
 ## Las guías (skills)
 
-No hemos probado a subir nuestros *skills* a ChatGPT. Si no puedes, crea un proyecto y pega en sus instrucciones el texto de
-[SKILL.md](../plugins/veganfit-nutri/skills/veganfit-nutri/SKILL.md) desde «Reglas que no se saltan» hasta el final de
-«Cuándo preguntar». Para entrenamientos, añade el de
-[rutinas](../plugins/veganfit-nutri/skills/veganfit-rutinas/SKILL.md) desde «Reglas que no se saltan» hasta el final de
-«Cómo hablar».
+No hemos probado a subir nuestros *skills* a ChatGPT. Si no puedes, crea un proyecto y pega en sus instrucciones el texto
+que te corresponda, desde «Reglas que no se saltan»:
+
+- **Cliente:** [veganfit-cliente](../plugins/veganfit-nutri/skills/veganfit-cliente/SKILL.md), hasta el final de «Cómo hablar».
+- **Nutricionista:** [veganfit-nutri](../plugins/veganfit-nutri/skills/veganfit-nutri/SKILL.md), hasta antes de «Conectar»;
+  para entrenamientos añade [veganfit-rutinas](../plugins/veganfit-nutri/skills/veganfit-rutinas/SKILL.md), hasta el final
+  de «Cómo hablar».
 
 Las guías copiadas a ChatGPT no se actualizan solas: cuando cambien, vuelve a subirlas o a pegar el texto.
 
-Recuerda que los datos de tus clientes pasan por OpenAI.
+Recuerda que tus datos, o los de tus clientes, pasan por OpenAI.
 
 ## Fuentes
 

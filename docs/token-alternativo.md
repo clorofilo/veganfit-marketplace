@@ -15,10 +15,10 @@ crea el administrador y te lo envía. Empieza por `vfmcp_` y normalmente caduca 
 <details>
 <summary>Para el administrador: cómo crearlo y anularlo</summary>
 
-La cuenta debe existir en VeganFit, estar activa y tener rol de nutricionista. Desde `webapp/`, en el servidor:
+La cuenta debe existir en VeganFit y, si es de cliente o nutricionista, estar activa. Desde `webapp/`, en el servidor:
 
 ```bash
-venv/bin/python -m mcp_server.manage_tokens create --email nutri@ejemplo.com --out ~/veganfit-token-nombre.txt \
+venv/bin/python -m mcp_server.manage_tokens create --email persona@ejemplo.com --out ~/veganfit-token-nombre.txt \
   --label "Nombre - asistente IA" --days 365
 ```
 
@@ -39,7 +39,8 @@ claude mcp add --transport http --scope user veganfit https://veganfit.es/mcp \
   --header 'Authorization: Bearer ${VEGANFIT_TOKEN}'
 ```
 
-Las guías: copia las carpetas [`veganfit-nutri`](../plugins/veganfit-nutri/skills/veganfit-nutri) y
+Las guías: copia las carpetas [`veganfit-cliente`](../plugins/veganfit-nutri/skills/veganfit-cliente),
+[`veganfit-nutri`](../plugins/veganfit-nutri/skills/veganfit-nutri) y
 [`veganfit-rutinas`](../plugins/veganfit-nutri/skills/veganfit-rutinas) en `~/.claude/skills/`.
 No se actualizan solas: cuando haya una versión nueva, vuelve a copiarlas.
 

@@ -2,7 +2,7 @@
   "manifest_version": "0.3",
   "name": "veganfit",
   "display_name": "VeganFit",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "description": "Alternativa con token. Lo recomendado es el plugin del marketplace clorofilo/veganfit-marketplace",
   "author": { "name": "VeganFit", "url": "https://veganfit.es" },
   "homepage": "https://github.com/clorofilo/veganfit-marketplace",

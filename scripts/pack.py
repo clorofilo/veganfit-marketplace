@@ -1,6 +1,6 @@
 """Empaqueta con fechas y permisos fijos: mismo contenido, mismo fichero.
 
-pack.py skill       genera un zip por skill: dist/<skill>-skill.zip (nutri y rutinas)
+pack.py skill       genera un zip por skill: dist/<skill>-skill.zip (nutri, rutinas y cliente)
 pack.py check       comprueba que esos zips coinciden con los skills del plugin
 pack.py mcpb        genera dist/veganfit.mcpb
 """
@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SKILLS_DIR = ROOT / "plugins/veganfit-nutri/skills"
-SKILLS = ("veganfit-nutri", "veganfit-rutinas")
+SKILLS = ("veganfit-nutri", "veganfit-rutinas", "veganfit-cliente")
 
 
 def skill_files(name):

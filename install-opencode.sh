@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Instala el MCP de VeganFit y los skills veganfit-nutri y veganfit-rutinas en opencode (macOS y Linux).
+# Instala el MCP de VeganFit y los skills veganfit-nutri, veganfit-rutinas y veganfit-cliente en opencode (macOS y Linux).
 #   curl -fsSL https://raw.githubusercontent.com/clorofilo/veganfit-marketplace/main/install-opencode.sh | bash
 # Por defecto se entra con la cuenta de VeganFit (OAuth). Con VEGANFIT_MODE=token usa un token personal.
 set -euo pipefail
@@ -34,7 +34,7 @@ main() {
     printf '%s' "$token" >"$dir/veganfit-token"
     chmod 600 "$dir/veganfit-token"
   fi
-  for skill in veganfit-nutri veganfit-rutinas; do
+  for skill in veganfit-nutri veganfit-rutinas veganfit-cliente; do
     mkdir -p "$dir/skills/$skill"
     curl -fsSL "$base/plugins/veganfit-nutri/skills/$skill/SKILL.md" -o "$dir/skills/$skill/SKILL.md.tmp"
     mv "$dir/skills/$skill/SKILL.md.tmp" "$dir/skills/$skill/SKILL.md"
@@ -61,9 +61,9 @@ main() {
       -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' \
       -d '{"jsonrpc":"2.0","id":1,"method":"ping"}') || status=000
   case $status in
-    200) echo "Token comprobado. Abre opencode y escribe: lista mis clientes" ;;
+    200) echo "Token comprobado. Abre opencode y pregunta: ¿qué puedo hacer en VeganFit?" ;;
     401) echo "Instalado, pero VeganFit rechaza el token (caducado, revocado o mal copiado). Pide otro y repite." >&2; return 1 ;;
-    *) echo "Instalado, pero no he podido comprobar el token (respuesta $status). Prueba en opencode: lista mis clientes" ;;
+    *) echo "Instalado, pero no he podido comprobar el token (respuesta $status). Prueba en opencode: ¿qué puedo hacer en VeganFit?" ;;
   esac
 }
 

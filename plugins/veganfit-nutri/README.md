@@ -1,20 +1,15 @@
 # veganfit-nutri
 
-Plugin de VeganFit para nutricionistas: conecta Claude (Code, Desktop y claude.ai) con el servidor MCP de VeganFit (`https://veganfit.es/mcp`)
-y añade dos skills:
+Plugin de VeganFit para clientes y nutricionistas (conserva el nombre `veganfit-nutri`): conecta Claude (Code, Desktop y
+claude.ai) con el servidor MCP de VeganFit (`https://veganfit.es/mcp`) y añade tres skills:
 
-- `veganfit-nutri`: cargar el plan de comidas de un cliente desde un PDF, un Excel o una captura.
-- `veganfit-rutinas`: crear, asignar y ajustar rutinas de entrenamiento, también desde un documento.
+- `veganfit-cliente`: tu diario, platos, recetas, entrenamientos, medidas y progreso.
+- `veganfit-nutri`: la consulta de nutrición: planes de comidas (también desde un PDF, Excel o captura), catálogo,
+  diario y progreso de clientes, cobros y altas.
+- `veganfit-rutinas`: rutinas y sesiones de entrenamiento de tus clientes.
 
-En ambos, con vista previa y confirmación antes de guardar.
-
-## Herramientas de rutinas
-
-- Consultar: `find_client`, `search_exercises`, `get_client_routine`, `get_client_workout_sessions`,
-  `list_routine_templates`, `get_routine_template`.
-- Plantillas: `upsert_routine_template`, `edit_routine_template`, `archive_routine_template`, `create_exercise`.
-- Clientes: `assign_routines_to_client`, `edit_client_routine`, `refresh_client_routine_from_template`,
-  `unassign_client_routine`.
+Los cambios delicados llevan vista previa y confirmación; otros, como apuntar comidas o series, se guardan al momento.
+Lo que puede hacer tu cuenta lo dice la herramienta `what_can_i_do`.
 
 ## Instalación y actualización
 

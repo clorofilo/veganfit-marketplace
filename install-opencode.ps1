@@ -1,4 +1,4 @@
-# Instala el MCP de VeganFit y los skills veganfit-nutri y veganfit-rutinas en opencode (Windows).
+# Instala el MCP de VeganFit y los skills veganfit-nutri, veganfit-rutinas y veganfit-cliente en opencode (Windows).
 #   irm https://raw.githubusercontent.com/clorofilo/veganfit-marketplace/main/install-opencode.ps1 | iex
 # Por defecto se entra con la cuenta de VeganFit (OAuth). Con $env:VEGANFIT_MODE='token' usa un token personal.
 # Sin "exit": con iex cerraría la ventana de PowerShell.
@@ -27,7 +27,7 @@
     New-Item -ItemType Directory -Force -Path $dir | Out-Null
     $tokenFile = Join-Path $dir 'veganfit-token'
     if ($mode -ceq 'token') { [IO.File]::WriteAllText($tokenFile, $token, $utf8) }
-    foreach ($skill in 'veganfit-nutri', 'veganfit-rutinas') {
+    foreach ($skill in 'veganfit-nutri', 'veganfit-rutinas', 'veganfit-cliente') {
         $skillDir = Join-Path $dir "skills/$skill"
         New-Item -ItemType Directory -Force -Path $skillDir | Out-Null
         # -OutFile guarda los bytes tal cual: los acentos no se estropean
@@ -67,10 +67,10 @@
         Invoke-WebRequest -UseBasicParsing -Uri $check -Method Post -ContentType 'application/json' -TimeoutSec 20 `
             -Headers @{ Authorization = "Bearer $token"; Accept = 'application/json, text/event-stream' } `
             -Body '{"jsonrpc":"2.0","id":1,"method":"ping"}' | Out-Null
-        Write-Host 'Token comprobado. Abre opencode y escribe: lista mis clientes'
+        Write-Host 'Token comprobado. Abre opencode y pregunta: ¿qué puedo hacer en VeganFit?'
     } catch {
         $status = if ($_.Exception.Response) { [int]$_.Exception.Response.StatusCode } else { 0 }
         if ($status -eq 401) { Write-Warning 'Instalado, pero VeganFit rechaza el token (caducado, revocado o mal copiado). Pide otro y repite.' }
-        else { Write-Warning "Instalado, pero no he podido comprobar el token ($status). Prueba en opencode: lista mis clientes" }
+        else { Write-Warning "Instalado, pero no he podido comprobar el token ($status). Prueba en opencode: ¿qué puedo hacer en VeganFit?" }
     }
 }

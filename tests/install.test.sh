@@ -29,7 +29,7 @@ echo "== $shell: OAuth en limpio, aunque haya VEGANFIT_TOKEN en el entorno"
 run -u VEGANFIT_MODE VEGANFIT_TOKEN="$token"
 check "$oauth"
 test ! -e "$tmp/opencode/veganfit-token"
-for skill in veganfit-nutri veganfit-rutinas; do
+for skill in veganfit-nutri veganfit-rutinas veganfit-cliente; do
   cmp "$root/plugins/veganfit-nutri/skills/$skill/SKILL.md" "$tmp/opencode/skills/$skill/SKILL.md"
 done
 

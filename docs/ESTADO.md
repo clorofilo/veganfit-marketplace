@@ -1,6 +1,19 @@
-# Estado de v0.3.1 (30-12-2026)
+# Estado de v0.4.0 (30-12-2026)
 
 Versiones usadas: Claude Code 2.1.358, opencode 1.19.6, mcpb 2.1.2, Node 22, PowerShell 7.7.1, Linux arm64.
+
+## Novedad de la 0.4.0: clientes y más tareas
+
+- Tercer skill, `veganfit-cliente`, en el plugin, en `dist/veganfit-cliente-skill.zip` y en los instaladores de opencode.
+  El plugin sigue llamándose `veganfit-nutri` para no romper instalaciones.
+- `veganfit-nutri` y `veganfit-rutinas` actualizados: sesiones de entrenamiento y series en nombre del cliente, comidas,
+  cobros y plan, pagos editables, catálogo de platos, progreso, clientes, recetas y equivalencias, registro de accesos y
+  `what_can_i_do`.
+- Las herramientas están en el servidor (unas 100, según rol); no se ha llamado a ninguna desde este repositorio.
+
+Probado el 30-12-2026: los tres zips (`pack.py check`), `claude plugin validate`, los instaladores en bash y PowerShell y
+el lanzador. No probado: conexión con una cuenta de cliente, ni ningún flujo de los skills con un modelo real. Las tablas de
+más abajo son de la 0.2.0.
 
 ## Novedad de la 0.3.1: actualizaciones
 
@@ -63,11 +76,12 @@ La prueba de opencode dejó un cliente registrado sin sesión en producción (no
 - La orden con token de `claude mcp add` de [token-alternativo.md](token-alternativo.md) contra producción con un token
   válido.
 
-## Antes de dárselo a un nutricionista
+## Antes de dárselo a un nutricionista o a un cliente
 
 1. Instalar el plugin desde el *marketplace* en claude.ai y conectar con una cuenta de prueba de nutricionista, «lista mis clientes», cargar un plan de prueba y asignar una rutina
    de prueba.
 2. Lo mismo desde Claude Code, y desde ChatGPT si alguien usa un plan de empresa.
+3. Con una cuenta de prueba de cliente: «¿qué puedo hacer en VeganFit?», apuntar y borrar una comida y una serie.
 
 ## Decisiones
 
