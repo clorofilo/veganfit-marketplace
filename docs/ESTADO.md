@@ -66,6 +66,15 @@ instalar el plugin en un HOME temporal (aparecen los dos skills), los instalador
 | Claude Code: inicio de sesión | `claude mcp login … --no-browser` y abrir la URL | Usa CIMD; HTTP 200 con el login de VeganFit |
 | opencode | HOME temporal, `opencode mcp list` y `mcp auth` | `needs authentication`; registro dinámico; login de VeganFit |
 
+**Cliente OAuth de cada aplicación** (el servidor admite CIMD y DCR):
+
+| Aplicación | Cliente OAuth | Comprobado |
+|---|---|---|
+| Claude Desktop y claude.ai | CIMD por defecto; se puede cambiar a DCR en el conector | CIMD, en Claude Desktop |
+| Claude Code (plugin) | CIMD, automático | Hasta el login |
+| opencode | DCR | Hasta el login |
+| ChatGPT | CIMD por defecto según OpenAI; DCR si lo elige quien crea el plugin | No |
+
 La prueba de opencode dejó un cliente registrado sin sesión en producción (nombre «OpenCode»).
 
 ## Probado fuera de producción
@@ -78,7 +87,8 @@ La prueba de opencode dejó un cliente registrado sin sesión en producción (no
 
 ## No probado
 
-- **Conexión real desde claude.ai, Claude Desktop, el móvil o ChatGPT.** Los pasos salen de la documentación.
+- **Conexión real desde claude.ai, el móvil o ChatGPT.** Los pasos salen de la documentación. En Claude Desktop, el
+  conector con CIMD sí funciona.
 - Añadir el *marketplace*, la actualización automática y *Check for updates*, en cualquier aplicación.
 - **Iniciar sesión hasta el final** desde Claude Code u opencode: no he usado ninguna cuenta ni contraseña. No se sabe si
   la vuelta a la aplicación funciona en todos los navegadores (ver riesgo de `form-action` en el informe del servidor).

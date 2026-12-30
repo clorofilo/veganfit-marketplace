@@ -20,7 +20,9 @@ No hace falta activar el modo desarrollador. Los nombres están en inglés, como
 2. Pulsa **+** → **Add custom MCP server**.
 3. Ponle nombre (por ejemplo, *VeganFit*).
 4. En **Connection**, escribe la **Server URL**: `https://veganfit.es/mcp`
-5. En autenticación elige **OAuth**. No hay que rellenar identificador ni secreto de cliente.
+5. En autenticación elige **OAuth**. No hay que crear ningún cliente OAuth ni rellenar identificador o secreto: ChatGPT
+   se identifica solo. Según la documentación de OpenAI usa CIMD si el servidor lo anuncia (VeganFit lo hace); el
+   registro automático (DCR) también está admitido, por si eliges esa opción.
 6. Marca **I understand and want to continue** y pulsa **Create as a plugin**.
 7. Cuando se abra la página de VeganFit, [entra con tu cuenta](../README.md#cómo-entras) y pulsa *Permitir*.
 

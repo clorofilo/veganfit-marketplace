@@ -159,15 +159,19 @@ en la web y en las aplicaciones. **Las guías subidas como zip no se actualizan 
 
 > Los pasos salen de la
 > [ayuda de Anthropic](https://support.claude.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp),
-> consultada el 28-12-2026. **No se han probado con la aplicación real.** La ayuda da los nombres en inglés; en tu
-> pantalla pueden aparecer traducidos.
+> consultada el 28-12-2026. La ayuda da los nombres en inglés; en tu pantalla pueden aparecer traducidos. De la aplicación
+> real solo está probada la conexión desde Claude Desktop con el cliente OAuth de Claude (CIMD).
 
 **1. La conexión** (en claude.ai desde el navegador, o en Claude Desktop):
 
 1. Abre *Ajustes → Conectores* (<https://claude.ai/customize/connectors>).
 2. Pulsa **+ Add** (*Añadir*) → **Add custom connector** (*Añadir conector personalizado*).
-3. Escribe la dirección `https://veganfit.es/mcp` y pulsa **Continue**.
-4. En *Sign-in method* deja **OAuth** y pulsa **Add**.
+3. Escribe la dirección `https://veganfit.es/mcp` (y, en *Nombre*, `veganfit`) y pulsa **Continue** si lo pide.
+4. En *Método de inicio de sesión* (*Sign-in method*) deja **OAuth**, que se detecta solo. En el desplegable *Cliente OAuth*
+   deja **Cliente OAuth de Claude (CIMD)** (en inglés, *Claude OAuth client (CIMD)*), que viene por defecto y es el
+   recomendado, y pulsa **Add**.
+   - **Registro automático (DCR)** también funciona, porque el servidor expone `/oauth/register`.
+   - **Tu propio cliente OAuth** no es necesario.
 5. Pulsa **Connect** (*Conectar*) y entra en la página de VeganFit ([Cómo entras](#cómo-entras)).
 
 En una conversación: botón **+** (abajo a la izquierda) → **Connectors** → activa VeganFit.
