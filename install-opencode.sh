@@ -36,7 +36,7 @@ main() {
   fi
   for skill in veganfit-nutri veganfit-rutinas veganfit-cliente; do
     mkdir -p "$dir/skills/$skill"
-    curl -fsSL "$base/plugins/veganfit-nutri/skills/$skill/SKILL.md" -o "$dir/skills/$skill/SKILL.md.tmp"
+    curl -fsSL "$base/plugins/veganfit/skills/$skill/SKILL.md" -o "$dir/skills/$skill/SKILL.md.tmp"
     mv "$dir/skills/$skill/SKILL.md.tmp" "$dir/skills/$skill/SKILL.md"
     echo "Skill instalado en $dir/skills/$skill"
   done

@@ -24,7 +24,7 @@ decide el servidor; pregúntale al asistente «¿qué puedo hacer en VeganFit?»
 
 La dirección de VeganFit es **`https://veganfit.es/mcp`**.
 
-**En Claude, la vía recomendada es el plugin `veganfit-nutri` desde nuestro *marketplace*** (catálogo)
+**En Claude, la vía recomendada es el plugin `veganfit` desde nuestro *marketplace*** (catálogo)
 `clorofilo/veganfit-marketplace`: trae la conexión y las tres guías, y puede actualizarse solo.
 
 | Usas… | Cómo se instala | Cómo se actualiza |
@@ -37,6 +37,27 @@ La dirección de VeganFit es **`https://veganfit.es/mcp`**.
 | [ChatGPT](docs/chatgpt.md) | Plugin con tu servidor MCP (planes de empresa) | A mano: volver a copiar las guías |
 
 Si tu programa no permite entrar con cuenta, usa un [token personal](docs/token-alternativo.md).
+
+## Si tenías `veganfit-nutri` (cambio incompatible en la 0.5.0)
+
+El plugin ahora se llama **`veganfit`**, porque sirve al nutricionista y al cliente. No cambian los nombres de las guías ni
+de los zips. La actualización de `veganfit-nutri` no basta para pasar al nombre nuevo: **quítalo e instala `veganfit`**.
+
+- **Claude Code:**
+  ```
+  /plugin uninstall veganfit-nutri
+  /plugin marketplace update veganfit
+  /plugin install veganfit
+  ```
+- **Claude Desktop y claude.ai:** **Plugins** → `veganfit-nutri` → **Remove**, y después instala `veganfit` (si no aparece,
+  pulsa antes **Check for updates**).
+
+Cuenta con volver a entrar con tu cuenta de VeganFit. Si ves alguna guía dos veces, queda una copia antigua: quita el
+plugin viejo, los zips subidos a mano o las carpetas copiadas en `~/.claude/skills/`.
+
+En Claude Code el *marketplace* declara además el renombrado (`renames`), que traslada la instalación al refrescar el
+catálogo y volver a arrancar. Si ya ves `veganfit` instalado, no hace falta hacer nada más que entrar con tu cuenta. En
+Claude Desktop y claude.ai no está documentado ni probado.
 
 ## Rutinas de entrenamiento (nutricionistas)
 
@@ -91,28 +112,25 @@ Mensaje propuesto:
 **1. Escribe esto dentro de Claude Code:**
 
 ```
-/plugin install veganfit-nutri --marketplace clorofilo/veganfit-marketplace
-```
-
-Pulsa `y` para añadir el catálogo y elige *Install for you*. Si tu versión es antigua y no admite esa orden, son dos:
-
-```
 /plugin marketplace add clorofilo/veganfit-marketplace
-/plugin install veganfit-nutri@veganfit
+/plugin install veganfit
 ```
 
-**2. Entra con tu cuenta.** Escribe `/mcp`, elige `plugin:veganfit-nutri:veganfit` (aparece como *needs sign-in*) y
+Elige *Install for you*. En Claude Code 2.1.275 o posterior vale también en una línea:
+`/plugin install veganfit --marketplace clorofilo/veganfit-marketplace`.
+
+**2. Entra con tu cuenta.** Escribe `/mcp`, elige `plugin:veganfit:veganfit` (aparece como *needs sign-in*) y
 pulsa **Authenticate**. Entra en la página de VeganFit que se abre y pulsa *Permitir*. Si no aparece en `/mcp`, cierra y
 vuelve a abrir Claude Code.
 
-En un servidor sin navegador (por SSH), desde la terminal: `claude mcp login plugin:veganfit-nutri:veganfit --no-browser`.
+En un servidor sin navegador (por SSH), desde la terminal: `claude mcp login plugin:veganfit:veganfit --no-browser`.
 
 **3. Activa las actualizaciones automáticas (una sola vez).** Escribe `/plugin`, abre la pestaña **Marketplaces**, elige
 `veganfit` y pulsa **Enable auto-update**. Desde entonces, al arrancar cada sesión Claude Code refresca el catálogo e
 instala la versión nueva. Si te pide recargar, ejecuta `/reload-plugins`.
 
 Sin la actualización automática, a mano: `/plugin marketplace update veganfit` y
-`/plugin update veganfit-nutri@veganfit`. **Si venías de la 0.1.x con token**, después de actualizar haz el paso 2: el
+`/plugin update veganfit@veganfit`. **Si venías de la 0.1.x con token**, después de actualizar haz el paso 2: el
 token ya no se usa.
 
 **Salir:** `/mcp` → VeganFit → *Clear authentication*.
@@ -125,7 +143,7 @@ probado con la aplicación real.**
 
 1. Abre **Plugins** → **Add** → **Add marketplace**.
 2. Escribe `clorofilo/veganfit-marketplace` (o `https://github.com/clorofilo/veganfit-marketplace`).
-3. Instala **veganfit-nutri**.
+3. Instala **veganfit**.
 4. Conecta VeganFit cuando te lo pida y entra en la página que se abre ([Cómo entras](#cómo-entras)).
 
 **Para actualizar:** activa **Sync automatically** (disponible para repositorios públicos de github.com, como este): las
@@ -201,9 +219,9 @@ opencode mcp auth veganfit
 Para actualizar, repite la línea del instalador. Para salir: `opencode mcp logout veganfit`.
 
 No se actualiza solo. A mano: copia [`opencode/opencode.json`](opencode/opencode.json) en tu configuración y las carpetas
-[`veganfit-cliente`](plugins/veganfit-nutri/skills/veganfit-cliente),
-[`veganfit-nutri`](plugins/veganfit-nutri/skills/veganfit-nutri) y
-[`veganfit-rutinas`](plugins/veganfit-nutri/skills/veganfit-rutinas) en `~/.config/opencode/skills/`.
+[`veganfit-cliente`](plugins/veganfit/skills/veganfit-cliente),
+[`veganfit-nutri`](plugins/veganfit/skills/veganfit-nutri) y
+[`veganfit-rutinas`](plugins/veganfit/skills/veganfit-rutinas) en `~/.config/opencode/skills/`.
 
 ## Comprueba que funciona
 

@@ -34,9 +34,9 @@ Para comprobarlo, escribe: «¿qué puedo hacer en VeganFit?».
 No hemos probado a subir nuestros *skills* a ChatGPT. Si no puedes, crea un proyecto y pega en sus instrucciones el texto
 que te corresponda, desde «Reglas que no se saltan»:
 
-- **Cliente:** [veganfit-cliente](../plugins/veganfit-nutri/skills/veganfit-cliente/SKILL.md), hasta el final de «Cómo hablar».
-- **Nutricionista:** [veganfit-nutri](../plugins/veganfit-nutri/skills/veganfit-nutri/SKILL.md), hasta antes de «Conectar»;
-  para entrenamientos añade [veganfit-rutinas](../plugins/veganfit-nutri/skills/veganfit-rutinas/SKILL.md), hasta el final
+- **Cliente:** [veganfit-cliente](../plugins/veganfit/skills/veganfit-cliente/SKILL.md), hasta el final de «Cómo hablar».
+- **Nutricionista:** [veganfit-nutri](../plugins/veganfit/skills/veganfit-nutri/SKILL.md), hasta antes de «Conectar»;
+  para entrenamientos añade [veganfit-rutinas](../plugins/veganfit/skills/veganfit-rutinas/SKILL.md), hasta el final
   de «Cómo hablar».
 
 Las guías copiadas a ChatGPT no se actualizan solas: cuando cambien, vuelve a subirlas o a pegar el texto.

@@ -11,6 +11,6 @@ case $name in
   *) echo "No es el skill veganfit-nutri, veganfit-rutinas ni veganfit-cliente: $src" >&2; exit 1 ;;
 esac
 root=$(cd "$(dirname "$0")/.." && pwd)
-mkdir -p "$root/plugins/veganfit-nutri/skills/$name"
-cp "$src" "$root/plugins/veganfit-nutri/skills/$name/SKILL.md"
+mkdir -p "$root/plugins/veganfit/skills/$name"
+cp "$src" "$root/plugins/veganfit/skills/$name/SKILL.md"
 python3 "$root/scripts/pack.py" skill

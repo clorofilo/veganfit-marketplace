@@ -1,11 +1,22 @@
-# Estado de v0.4.0 (30-12-2026)
+# Estado de v0.5.0 (30-12-2026)
 
 Versiones usadas: Claude Code 2.1.358, opencode 1.19.6, mcpb 2.1.2, Node 22, PowerShell 7.7.1, Linux arm64.
+
+## Novedad de la 0.5.0: el plugin se llama `veganfit`
+
+Cambio incompatible: `veganfit-nutri` → `veganfit` (los skills y los zips conservan su nombre). Pasos para quien lo tenía:
+[README](../README.md). `marketplace.json` declara `"renames": { "veganfit-nutri": "veganfit" }`; **no lo quites**, es
+historial que sigue haciendo falta.
+
+Probado con Claude Code 2.1.358 en un HOME temporal, con un *marketplace* local: con la 0.4.0 instalada, tras
+`marketplace update` la configuración pasa a `veganfit@veganfit` y en el siguiente arranque se instala y carga los tres
+skills. Queda la carpeta antigua en la caché, sin cargarse. No probado: desde GitHub, si se conserva la sesión OAuth
+(el servidor pasa a llamarse `plugin:veganfit:veganfit`), ni Claude Desktop y claude.ai.
 
 ## Novedad de la 0.4.0: clientes y más tareas
 
 - Tercer skill, `veganfit-cliente`, en el plugin, en `dist/veganfit-cliente-skill.zip` y en los instaladores de opencode.
-  El plugin sigue llamándose `veganfit-nutri` para no romper instalaciones.
+  El plugin conservaba entonces el nombre `veganfit-nutri` (renombrado en la 0.5.0).
 - `veganfit-nutri` y `veganfit-rutinas` actualizados: sesiones de entrenamiento y series en nombre del cliente, comidas,
   cobros y plan, pagos editables, catálogo de platos, progreso, clientes, recetas y equivalencias, registro de accesos y
   `what_can_i_do`.
@@ -21,7 +32,7 @@ La vía recomendada en Claude es el plugin desde el *marketplace*, que puede act
 
 - **Claude Code:** `/plugin` → **Marketplaces** → `veganfit` → **Enable auto-update**.
 - **Claude Desktop y claude.ai (Cowork):** **Plugins** → **Add** → **Add marketplace** →
-  `clorofilo/veganfit-marketplace`, instalar `veganfit-nutri` y activar **Sync automatically** (o **Check for updates**).
+  `clorofilo/veganfit-marketplace`, instalar `veganfit` y activar **Sync automatically** (o **Check for updates**).
 
 No se actualizan solos: los zips subidos en claude.ai (volver a subirlos), el `.mcpb` (descargar y reinstalar) ni opencode
 (repetir el instalador). Los pasos salen de la documentación de Claude consultada en 2026; **no se han probado con las
@@ -29,7 +40,7 @@ aplicaciones reales**. Los skills, el conector y los instaladores no cambian res
 
 ## Mantenimiento
 
-No pongas `version` en `plugins/veganfit-nutri/.claude-plugin/plugin.json` ni en la entrada del plugin en
+No pongas `version` en `plugins/veganfit/.claude-plugin/plugin.json` ni en la entrada del plugin en
 `.claude-plugin/marketplace.json`. Sin ella, la versión es el SHA del commit y cada *push* a `main` cuenta como versión
 nueva. Si algún día se pone, **hay que subirla en cada cambio** o nadie recibirá la actualización.
 

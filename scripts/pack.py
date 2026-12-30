@@ -10,7 +10,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SKILLS_DIR = ROOT / "plugins/veganfit-nutri/skills"
+SKILLS_DIR = ROOT / "plugins/veganfit/skills"
 SKILLS = ("veganfit-nutri", "veganfit-rutinas", "veganfit-cliente")
 
 

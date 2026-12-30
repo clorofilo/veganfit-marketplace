@@ -2,10 +2,11 @@
   "name": "veganfit",
   "description": "Plugins de VeganFit para clientes y nutricionistas",
   "owner": { "name": "VeganFit" },
+  "renames": { "veganfit-nutri": "veganfit" },
   "plugins": [
     {
-      "name": "veganfit-nutri",
-      "source": "./plugins/veganfit-nutri",
+      "name": "veganfit",
+      "source": "./plugins/veganfit",
       "description": "Conecta tu agente con VeganFit: diario y entrenamientos del cliente; planes, rutinas y cobros del nutricionista"
     }
   ]

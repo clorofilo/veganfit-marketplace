@@ -39,9 +39,9 @@ claude mcp add --transport http --scope user veganfit https://veganfit.es/mcp \
   --header 'Authorization: Bearer ${VEGANFIT_TOKEN}'
 ```
 
-Las guías: copia las carpetas [`veganfit-cliente`](../plugins/veganfit-nutri/skills/veganfit-cliente),
-[`veganfit-nutri`](../plugins/veganfit-nutri/skills/veganfit-nutri) y
-[`veganfit-rutinas`](../plugins/veganfit-nutri/skills/veganfit-rutinas) en `~/.claude/skills/`.
+Las guías: copia las carpetas [`veganfit-cliente`](../plugins/veganfit/skills/veganfit-cliente),
+[`veganfit-nutri`](../plugins/veganfit/skills/veganfit-nutri) y
+[`veganfit-rutinas`](../plugins/veganfit/skills/veganfit-rutinas) en `~/.claude/skills/`.
 No se actualizan solas: cuando haya una versión nueva, vuelve a copiarlas.
 
 ## Claude Desktop: extensión `.mcpb`

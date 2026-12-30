@@ -31,7 +31,7 @@
         $skillDir = Join-Path $dir "skills/$skill"
         New-Item -ItemType Directory -Force -Path $skillDir | Out-Null
         # -OutFile guarda los bytes tal cual: los acentos no se estropean
-        Invoke-WebRequest -UseBasicParsing -Uri "$base/plugins/veganfit-nutri/skills/$skill/SKILL.md" -OutFile (Join-Path $skillDir 'SKILL.md')
+        Invoke-WebRequest -UseBasicParsing -Uri "$base/plugins/veganfit/skills/$skill/SKILL.md" -OutFile (Join-Path $skillDir 'SKILL.md')
         Write-Host "Skill instalado en $skillDir"
     }
 
