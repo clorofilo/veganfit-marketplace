@@ -37,6 +37,8 @@ No hemos probado a subir nuestros *skills* a ChatGPT. Si no puedes, crea un proy
 [rutinas](../plugins/veganfit-nutri/skills/veganfit-rutinas/SKILL.md) desde «Reglas que no se saltan» hasta el final de
 «Cómo hablar».
 
+Las guías copiadas a ChatGPT no se actualizan solas: cuando cambien, vuelve a subirlas o a pegar el texto.
+
 Recuerda que los datos de tus clientes pasan por OpenAI.
 
 ## Fuentes

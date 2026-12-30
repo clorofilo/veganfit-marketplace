@@ -1,6 +1,7 @@
 # Conectar con un token personal (alternativa)
 
-Lo normal es [entrar con tu cuenta de VeganFit](../README.md#cómo-entras). Usa un token solo si tu programa no permite
+Lo recomendado en Claude es el [plugin del *marketplace*](../README.md) y
+[entrar con tu cuenta de VeganFit](../README.md#cómo-entras), que se actualiza solo. Usa un token solo si tu programa no permite
 entrar así, o no tiene navegador (scripts, servidores).
 
 ## Cómo conseguirlo
@@ -40,6 +41,7 @@ claude mcp add --transport http --scope user veganfit https://veganfit.es/mcp \
 
 Las guías: copia las carpetas [`veganfit-nutri`](../plugins/veganfit-nutri/skills/veganfit-nutri) y
 [`veganfit-rutinas`](../plugins/veganfit-nutri/skills/veganfit-rutinas) en `~/.claude/skills/`.
+No se actualizan solas: cuando haya una versión nueva, vuelve a copiarlas.
 
 ## Claude Desktop: extensión `.mcpb`
 
@@ -47,7 +49,9 @@ Las guías: copia las carpetas [`veganfit-nutri`](../plugins/veganfit-nutri/skil
    y ábrelo con doble clic (o arrástralo a *Ajustes → Extensiones*).
 2. Pulsa *Instalar*, pega tu token en la casilla **Token de VeganFit** y activa la extensión. No hace falta instalar
    Python ni nada más.
-3. Sube las guías como se explica en el [README](../README.md#claudeai-claude-desktop-y-móvil).
+3. Sube las guías como se explica en el [README](../README.md#alternativa-conector-y-zips).
+
+No se actualiza sola: para actualizar, descarga el `.mcpb` nuevo y reinstálalo, y vuelve a subir los zips.
 
 No se ha probado con la aplicación real. Claude Desktop guarda el token como dato sensible.
 
@@ -55,6 +59,7 @@ No se ha probado con la aplicación real. Claude Desktop guarda el token como da
 
 El mismo instalador, en modo token. Lo pide sin mostrarlo y lo guarda en `~/.config/opencode/veganfit-token`, en texto,
 con permisos solo para tu usuario.
+Para actualizar, repite la orden.
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/clorofilo/veganfit-marketplace/main/install-opencode.sh | VEGANFIT_MODE=token bash

@@ -1,6 +1,26 @@
-# Estado de v0.3.0 (29-12-2026)
+# Estado de v0.3.1 (30-12-2026)
 
 Versiones usadas: Claude Code 2.1.358, opencode 1.19.6, mcpb 2.1.2, Node 22, PowerShell 7.7.1, Linux arm64.
+
+## Novedad de la 0.3.1: actualizaciones
+
+La vía recomendada en Claude es el plugin desde el *marketplace*, que puede actualizarse solo:
+
+- **Claude Code:** `/plugin` → **Marketplaces** → `veganfit` → **Enable auto-update**.
+- **Claude Desktop y claude.ai (Cowork):** **Plugins** → **Add** → **Add marketplace** →
+  `clorofilo/veganfit-marketplace`, instalar `veganfit-nutri` y activar **Sync automatically** (o **Check for updates**).
+
+No se actualizan solos: los zips subidos en claude.ai (volver a subirlos), el `.mcpb` (descargar y reinstalar) ni opencode
+(repetir el instalador). Los pasos salen de la documentación de Claude consultada en 2026; **no se han probado con las
+aplicaciones reales**. Los skills, el conector y los instaladores no cambian respecto a la 0.3.0.
+
+## Mantenimiento
+
+No pongas `version` en `plugins/veganfit-nutri/.claude-plugin/plugin.json` ni en la entrada del plugin en
+`.claude-plugin/marketplace.json`. Sin ella, la versión es el SHA del commit y cada *push* a `main` cuenta como versión
+nueva. Si algún día se pone, **hay que subirla en cada cambio** o nadie recibirá la actualización.
+
+La `version` de `desktop/manifest.json` es solo la del `.mcpb` y las *releases*; no afecta al plugin.
 
 ## Novedad de la 0.3.0: rutinas de entrenamiento
 
@@ -35,6 +55,7 @@ La prueba de opencode dejó un cliente registrado sin sesión en producción (no
 ## No probado
 
 - **Conexión real desde claude.ai, Claude Desktop, el móvil o ChatGPT.** Los pasos salen de la documentación.
+- Añadir el *marketplace*, la actualización automática y *Check for updates*, en cualquier aplicación.
 - **Iniciar sesión hasta el final** desde Claude Code u opencode: no he usado ninguna cuenta ni contraseña. No se sabe si
   la vuelta a la aplicación funciona en todos los navegadores (ver riesgo de `form-action` en el informe del servidor).
 - Cargar un plan o una rutina con un modelo real siguiendo los skills.
@@ -44,7 +65,7 @@ La prueba de opencode dejó un cliente registrado sin sesión en producción (no
 
 ## Antes de dárselo a un nutricionista
 
-1. Conectar desde claude.ai con una cuenta de prueba de nutricionista, «lista mis clientes», cargar un plan de prueba y asignar una rutina
+1. Instalar el plugin desde el *marketplace* en claude.ai y conectar con una cuenta de prueba de nutricionista, «lista mis clientes», cargar un plan de prueba y asignar una rutina
    de prueba.
 2. Lo mismo desde Claude Code, y desde ChatGPT si alguien usa un plan de empresa.
 
@@ -55,5 +76,6 @@ La prueba de opencode dejó un cliente registrado sin sesión en producción (no
 - opencode: OAuth por defecto; `VEGANFIT_MODE=token` para el token. El instalador no lanza `opencode mcp auth` por su
   cuenta ni borra un token antiguo: lo avisa.
 - El `.mcpb` sigue usando token y `/mcp-json`; es la alternativa.
-- `plugin.json` sin `version`: cada commit en `main` llega como actualización.
+- Vía recomendada: el plugin del *marketplace*. Zips, `.mcpb` y opencode quedan como alternativas, de actualización manual.
+- `plugin.json` sin `version`: cada commit en `main` llega como actualización (ver [Mantenimiento](#mantenimiento)).
 - Desactivar una cuenta o cambiar la contraseña no cierra las sesiones OAuth: hay que usar `revoke-sessions`.

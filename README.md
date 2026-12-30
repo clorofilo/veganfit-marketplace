@@ -8,12 +8,17 @@ Son dos piezas: la **conexión** con VeganFit (MCP) y las **guías** (*skills*) 
 
 La dirección de VeganFit es **`https://veganfit.es/mcp`**.
 
-| Usas… | Conexión | Guías |
+**En Claude, la vía recomendada es el plugin `veganfit-nutri` desde nuestro *marketplace*** (catálogo)
+`clorofilo/veganfit-marketplace`: trae la conexión y las dos guías, y puede actualizarse solo.
+
+| Usas… | Cómo se instala | Cómo se actualiza |
 |---|---|---|
-| [Claude Code](#claude-code) | Plugin y *Authenticate* | Van en el plugin |
-| [claude.ai, Claude Desktop o el móvil](#claudeai-claude-desktop-y-móvil) | Conector personalizado | Subir dos zips |
-| [ChatGPT](docs/chatgpt.md) | Plugin con tu servidor MCP (planes de empresa) | A mano |
-| [opencode](#opencode) | Instalador y `opencode mcp auth` | Van en el instalador |
+| [Claude Code](#claude-code) | Plugin del *marketplace* | Solo, con *Enable auto-update* |
+| [Claude Desktop o claude.ai](#claudeai-claude-desktop-y-móvil) (también Cowork) | Plugin del *marketplace* | Solo, con *Sync automatically*; o *Check for updates* |
+| [Conector y zips](#alternativa-conector-y-zips) (alternativa, y móvil) | Conector personalizado y dos zips | A mano: volver a subir los zips |
+| [Extensión `.mcpb`](docs/token-alternativo.md#claude-desktop-extensión-mcpb) (alternativa con token) | Descargar e instalar | A mano: descargar y reinstalar |
+| [opencode](#opencode) | Instalador y `opencode mcp auth` | A mano: repetir el instalador |
+| [ChatGPT](docs/chatgpt.md) | Plugin con tu servidor MCP (planes de empresa) | A mano: volver a copiar las guías |
 
 Si tu programa no permite entrar con cuenta, usa un [token personal](docs/token-alternativo.md).
 
@@ -86,14 +91,37 @@ vuelve a abrir Claude Code.
 
 En un servidor sin navegador (por SSH), desde la terminal: `claude mcp login plugin:veganfit-nutri:veganfit --no-browser`.
 
-**Salir:** `/mcp` → VeganFit → *Clear authentication*.
+**3. Activa las actualizaciones automáticas (una sola vez).** Escribe `/plugin`, abre la pestaña **Marketplaces**, elige
+`veganfit` y pulsa **Enable auto-update**. Desde entonces, al arrancar cada sesión Claude Code refresca el catálogo e
+instala la versión nueva. Si te pide recargar, ejecuta `/reload-plugins`.
 
-**Actualizar:** `/plugin marketplace update veganfit` y `/plugin update veganfit-nutri@veganfit`. **Si venías de la 0.1.x
-con token**, después de actualizar haz el paso 2: el token ya no se usa.
+Sin la actualización automática, a mano: `/plugin marketplace update veganfit` y
+`/plugin update veganfit-nutri@veganfit`. **Si venías de la 0.1.x con token**, después de actualizar haz el paso 2: el
+token ya no se usa.
+
+**Salir:** `/mcp` → VeganFit → *Clear authentication*.
 
 ## claude.ai, Claude Desktop y móvil
 
-El conector se añade a **tu cuenta de Claude**, así que sirve en la web y en las aplicaciones.
+**Vía recomendada: el plugin.** Incluye el conector `https://veganfit.es/mcp` y las dos guías, y sirve en Claude Desktop
+y en claude.ai (también en Cowork). Los nombres van en inglés; en tu pantalla pueden aparecer traducidos. **No se ha
+probado con la aplicación real.**
+
+1. Abre **Plugins** → **Add** → **Add marketplace**.
+2. Escribe `clorofilo/veganfit-marketplace` (o `https://github.com/clorofilo/veganfit-marketplace`).
+3. Instala **veganfit-nutri**.
+4. Conecta VeganFit cuando te lo pida y entra en la página que se abre ([Cómo entras](#cómo-entras)).
+
+**Para actualizar:** activa **Sync automatically** (disponible para repositorios públicos de github.com, como este): las
+versiones nuevas se aplican en tu cuenta sin que tengas que aceptar nada. Si no lo activas, pulsa **Check for updates**
+de vez en cuando.
+
+Si antes habías añadido el conector a mano o subido los zips, quítalos para no tener VeganFit ni las guías dos veces.
+
+### Alternativa: conector y zips
+
+Úsala si no puedes añadir el *marketplace*, o en el móvil. El conector se añade a **tu cuenta de Claude**, así que sirve
+en la web y en las aplicaciones. **Las guías subidas como zip no se actualizan solas.**
 
 > Los pasos salen de la
 > [ayuda de Anthropic](https://support.claude.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp),
@@ -123,8 +151,12 @@ y **[veganfit-rutinas-skill.zip](https://github.com/clorofilo/veganfit-marketpla
 Necesitas tener activada la ejecución de código (*Ajustes → Capacidades*); en cuentas de equipo la activa el
 administrador.
 
+**Para actualizar las guías:** cuando haya una versión nueva, descarga los zips otra vez y vuelve a subirlos en el mismo
+sitio. El conector no hay que tocarlo.
+
 **Alternativa solo para Claude Desktop, con token:** la [extensión `.mcpb`](docs/token-alternativo.md#claude-desktop-extensión-mcpb).
-No actives a la vez la extensión y el conector: tendrías VeganFit dos veces.
+No actives a la vez la extensión y el conector o el plugin: tendrías VeganFit dos veces. La extensión no se actualiza
+sola: para actualizarla, descarga el `.mcpb` nuevo y reinstálalo.
 
 ## opencode
 
@@ -150,7 +182,7 @@ opencode mcp auth veganfit
 
 Para actualizar, repite la línea del instalador. Para salir: `opencode mcp logout veganfit`.
 
-A mano: copia [`opencode/opencode.json`](opencode/opencode.json) en tu configuración y las carpetas
+No se actualiza solo. A mano: copia [`opencode/opencode.json`](opencode/opencode.json) en tu configuración y las carpetas
 [`veganfit-nutri`](plugins/veganfit-nutri/skills/veganfit-nutri) y
 [`veganfit-rutinas`](plugins/veganfit-nutri/skills/veganfit-rutinas) en `~/.config/opencode/skills/`.
 
@@ -195,6 +227,8 @@ Deben salir los tuyos. Después, haz la **primera carga de un plan con un client
 - La extensión se construye con `scripts/build-mcpb.sh`; tras cambiar `desktop/` sube la versión en
   `desktop/manifest.json` y publica una *release* con `dist/veganfit.mcpb`, `dist/veganfit-nutri-skill.zip`,
   `dist/veganfit-rutinas-skill.zip` y sus `SHA256SUMS`. Si cambia un skill, también hay *release* nueva.
+- El plugin no lleva `version` (ni `plugin.json` ni la entrada del *marketplace*): así cada *push* a `main` cuenta como
+  versión nueva. Ver [docs/ESTADO.md](docs/ESTADO.md#mantenimiento).
 - Pruebas: `node --test tests/proxy.test.mjs`, `tests/install.test.sh bash` (o `pwsh`), `python3 scripts/pack.py check` y `claude plugin validate .`.
 - Qué está probado y qué no: [docs/ESTADO.md](docs/ESTADO.md).
 
